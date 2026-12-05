@@ -302,8 +302,19 @@
       background: var(--surface-2);
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.35s var(--ease);
+      will-change: transform;
+      transition: transform 0.28s var(--ease);
     }
+    .ed-card .glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), rgba(226, 193, 153, 0.34), transparent 65%);
+      transition: opacity 0.3s var(--ease);
+      z-index: 2;
+    }
+    .ed-card:hover .glare { opacity: 1; }
     .ed-card.tall { aspect-ratio: 3 / 4; }
     .ed-card.side { aspect-ratio: 3 / 4; transform: translateY(-16px); }
     .ed-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
@@ -313,7 +324,7 @@
       bottom: 10px;
       left: 10px;
       right: 10px;
-      background: rgba(13, 10, 11, 0.8);
+      background: rgba(13, 10, 11, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -323,6 +334,7 @@
       text-align: center;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      z-index: 3;
     }
 
     /* Marquee */
@@ -368,25 +380,166 @@
     .section-head h2 { font-size: clamp(30px, 4.2vw, 48px); margin-bottom: 10px; }
     .section-head p { font-size: 15px; color: var(--ink-muted); }
 
-    /* Virtual Shade & Lip Studio */
-    .studio-grid {
+    /* Virtual Shade & Lip Studio + 3D WebGL Stage */
+    .studio-3d-layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
+      align-items: start;
+    }
+    .stage-3d-wrap {
+      background: radial-gradient(circle at 50% 42%, #24161A 0%, #0D0A0B 78%);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-3d-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 3;
+    }
+    .stage-3d-switch {
+      display: inline-flex;
+      background: rgba(13, 10, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .stage-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .stage-mode-btn.active {
+      background: linear-gradient(135deg, #EDD2AE, #C39A6B);
+      color: #160F11;
+    }
+    .stage-3d-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: rgba(226, 193, 153, 0.1);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .stage-3d-canvas-box {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(184, 37, 59, 0.14), rgba(13, 10, 11, 0.92) 72%);
+      border: 1px solid rgba(226, 193, 153, 0.12);
+    }
+    #veloura3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #veloura3dCanvas:active { cursor: grabbing; }
+    .stage-3d-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13, 10, 11, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--champagne);
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .stage-3d-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stage-3d-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stage-3d-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .stage-3d-btn:hover { border-color: var(--champagne); color: var(--champagne); }
+    .stage-3d-btn.active {
+      background: rgba(184, 37, 59, 0.25);
+      border-color: var(--crimson);
+      color: #FFF;
+    }
+    .stage-3d-readout {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .stage-3d-readout strong { color: var(--champagne); }
+    .stage-3d-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .stage-3d-fallback.show { display: flex; }
+
+    .studio-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
     .studio-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px 20px;
+      border-radius: 22px;
+      padding: 22px 18px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
     }
     .studio-aura {
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
       top: -90px;
       right: -70px;
@@ -395,8 +548,8 @@
       pointer-events: none;
       transition: background 0.45s var(--ease);
     }
-    .studio-card h3 { font-size: 28px; color: var(--champagne); margin-bottom: 6px; }
-    .studio-sub { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 18px; }
+    .studio-card h3 { font-size: 24px; color: var(--champagne); margin-bottom: 5px; }
+    .studio-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; }
 
     .swatch-grid {
       display: grid;
@@ -725,7 +878,9 @@
       .sticky-bar { display: none; }
       .hero { padding: 56px 0 76px; }
       .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
-      .studio-grid { grid-template-columns: 1fr 1fr; }
+      .studio-3d-layout { grid-template-columns: 1.06fr 0.94fr; gap: 28px; align-items: stretch; }
+      .stage-3d-wrap { display: flex; flex-direction: column; }
+      .stage-3d-canvas-box { flex: 1; min-height: 440px; }
       .order-grid { grid-template-columns: 1.05fr 0.95fr; gap: 34px; }
     }
 
@@ -805,10 +960,12 @@
 
         <div class="editorial-stage reveal">
           <div class="ed-card tall">
+            <span class="glare"></span>
             <img src="../assets/images/makeup-hero.jpg" alt="Cushion và Son lì nhung VELOURA PARIS" />
             <div class="ed-caption">Edition No.01 · Cushion & Velvet</div>
           </div>
           <div class="ed-card side">
+            <span class="glare"></span>
             <img src="../assets/images/makeup-model.jpg" alt="Người mẫu trang điểm Glass Skin và son VELOURA" />
             <div class="ed-caption">Velvet Rosewood</div>
           </div>
@@ -828,78 +985,105 @@
       </div>
     </div>
 
-    <!-- VIRTUAL SHADE & LIP STUDIO -->
+    <!-- VIRTUAL SHADE & LIP STUDIO 3D -->
     <section id="studio" class="section-surface">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">Virtual Shade & Lip Studio</span>
-          <h2>Phối Tông Cushion & Màu Son Chuẩn Sắc Da Á Đông</h2>
-          <p>Chọn tông màu yêu thích để xem mô phỏng trực tiếp — hệ thống tự động đồng bộ vào đơn hàng của bạn.</p>
+          <span class="kicker">Interactive 3D Couture Studio</span>
+          <h2>Xoay 360° Sản Phẩm 3D & Phối Màu Trực Tiếp</h2>
+          <p>Chạm chọn tông Cushion hoặc màu Son để xem chất liệu thật trong không gian 3D PBR — đồng bộ trực tiếp vào đơn hàng.</p>
         </div>
 
-        <div class="studio-grid">
-          <!-- Cushion Studio -->
-          <div class="studio-card reveal">
-            <div class="studio-aura" id="cushionAura" style="background:#F3DFCE;"></div>
-            <h3>1. Chọn Tông Cushion</h3>
-            <p class="studio-sub">Hạt phấn siêu mịn ngậm tinh chất chống oxy hóa, tiệp da thật không trắng bệch.</p>
-            <div class="swatch-grid" id="cushionSwatches">
-              <button type="button" class="swatch-btn active" data-name="Cushion #01 Ivory Glow" data-color="#F3DFCE" data-desc="Dành cho da sáng hồng — bắt sáng tự nhiên, rạng rỡ suốt 16 giờ.">
-                <span class="swatch-dot" style="background:#F3DFCE;"></span>
-                <div><strong>#01 Ivory Glow</strong><span>Da sáng đến trung bình sáng</span></div>
-              </button>
-              <button type="button" class="swatch-btn" data-name="Cushion #02 Natural Silk" data-color="#E7C9AF" data-desc="Tông bán chạy nhất cho da trung bình Việt Nam — che phủ mượt không lộ phấn.">
-                <span class="swatch-dot" style="background:#E7C9AF;"></span>
-                <div><strong>#02 Natural Silk</strong><span>Da trung bình tự nhiên</span></div>
-              </button>
-              <button type="button" class="swatch-btn" data-name="Cushion #03 Warm Honey" data-color="#D6B18E" data-desc="Tông ấm khỏe khoắn cho da ngăm sáng — nâng tông hài hòa sang trọng.">
-                <span class="swatch-dot" style="background:#D6B18E;"></span>
-                <div><strong>#03 Warm Honey</strong><span>Da trung bình ngăm</span></div>
-              </button>
+        <div class="studio-3d-layout">
+          <!-- Interactive Three.js 3D Stage -->
+          <div class="stage-3d-wrap reveal" id="veloura3dStage">
+            <div class="stage-3d-top">
+              <div class="stage-3d-switch">
+                <button type="button" class="stage-mode-btn active" id="modeLipstick">Thỏi Son 3D</button>
+                <button type="button" class="stage-mode-btn" id="modeCushion">Hộp Cushion 3D</button>
+              </div>
+              <span class="stage-3d-badge">WebGL 3D · PBR</span>
             </div>
-            <div class="studio-preview">
-              <div class="preview-visual" id="cushionPreview" style="background:#F3DFCE;"></div>
-              <div>
-                <strong id="cushionTitle">Cushion #01 Ivory Glow</strong>
-                <p id="cushionDesc">Dành cho da sáng hồng — bắt sáng tự nhiên, rạng rỡ suốt 16 giờ.</p>
+
+            <div class="stage-3d-canvas-box">
+              <canvas id="veloura3dCanvas" aria-label="Mô hình 3D tương tác Son và Cushion VELOURA PARIS"></canvas>
+              <div class="stage-3d-fallback" id="stage3dFallback">
+                <strong style="color:var(--champagne);">Chế độ 3D đang dùng trình xem nhẹ</strong>
+                <span>Bạn vẫn có thể chọn đầy đủ tông Cushion & màu Son bên cạnh.</span>
+              </div>
+              <span class="stage-3d-hint">⇄ Kéo để xoay 360° · Bấm màu để đổi trực tiếp</span>
+            </div>
+
+            <div class="stage-3d-toolbar">
+              <div class="stage-3d-actions">
+                <button type="button" class="stage-3d-btn active" id="btnActionPrimary">Vặn Thỏi Son</button>
+                <button type="button" class="stage-3d-btn" id="btnReset3d">Đặt Lại Góc Nhìn</button>
+              </div>
+              <div class="stage-3d-readout" id="stage3dReadout">
+                Đang hiển thị: <strong>Son #01 Velvet Rosewood</strong>
               </div>
             </div>
           </div>
 
-          <!-- Lipstick Studio with Dynamic SVG Lipstick -->
-          <div class="studio-card reveal">
-            <div class="studio-aura" id="lipAura" style="background:#9A2D3C;"></div>
-            <h3>2. Chọn Màu Son Lì Nhung</h3>
-            <p class="studio-sub">Sắc tố nhung mịn kết hợp Jojoba & Bơ Hạt Mỡ giúp môi căng đầy không lộ rãnh.</p>
-            <div class="swatch-grid" id="lipSwatches">
-              <button type="button" class="swatch-btn active" data-name="Son #01 Velvet Rosewood" data-color="#9A2D3C" data-desc="Đỏ hồng gỗ quyền lực, tôn da trắng răng — biểu tượng quyến rũ Paris.">
-                <span class="swatch-dot" style="background:#9A2D3C;"></span>
-                <div><strong>#01 Velvet Rosewood</strong><span>Đỏ hồng gỗ sang chảnh</span></div>
-              </button>
-              <button type="button" class="swatch-btn" data-name="Son #02 Terracotta Silk" data-color="#B04632" data-desc="Đỏ gạch ánh cam thời thượng, cực kỳ nịnh mọi sắc da kể cả mặt mộc.">
-                <span class="swatch-dot" style="background:#B04632;"></span>
-                <div><strong>#02 Terracotta Silk</strong><span>Đỏ gạch thời thượng</span></div>
-              </button>
-              <button type="button" class="swatch-btn" data-name="Son #03 Rose Nude" data-color="#BC6C72" data-desc="Hồng đất dịu dàng thanh lịch — chuẩn phong cách công sở cao cấp.">
-                <span class="swatch-dot" style="background:#BC6C72;"></span>
-                <div><strong>#03 Rose Nude</strong><span>Hồng đất thanh lịch</span></div>
-              </button>
-              <button type="button" class="swatch-btn" data-name="Son #04 Crimson Noir" data-color="#751624" data-desc="Đỏ rượu vang trầm quyến rũ cho những buổi tiệc tối sang trọng.">
-                <span class="swatch-dot" style="background:#751624;"></span>
-                <div><strong>#04 Crimson Noir</strong><span>Đỏ rượu vang tiệc tối</span></div>
-              </button>
-            </div>
-            <div class="studio-preview">
-              <div class="lip-svg-box">
-                <svg width="48" height="70" viewBox="0 0 48 70" xmlns="http://www.w3.org/2000/svg" aria-label="Minh họa thỏi son">
-                  <path id="lipBullet" d="M16 26 L16 10 C16 5 32 2 32 10 L32 26 Z" fill="#9A2D3C"/>
-                  <rect x="13" y="26" width="22" height="14" rx="2" fill="#E2C199"/>
-                  <rect x="11" y="40" width="26" height="28" rx="4" fill="#2A1F22" stroke="#E2C199" stroke-width="1.2"/>
-                </svg>
+          <!-- Shade & Lip Controls -->
+          <div class="studio-controls">
+            <!-- Lipstick Studio -->
+            <div class="studio-card reveal">
+              <div class="studio-aura" id="lipAura" style="background:#9A2D3C;"></div>
+              <h3>1. Chọn Màu Son Lì Nhung</h3>
+              <p class="studio-sub">Sắc tố nhung mịn kết hợp Jojoba & Bơ Hạt Mỡ — lõi son 3D đổi màu tức thì.</p>
+              <div class="swatch-grid" id="lipSwatches">
+                <button type="button" class="swatch-btn active" data-name="Son #01 Velvet Rosewood" data-color="#9A2D3C" data-desc="Đỏ hồng gỗ quyền lực, tôn da trắng răng — biểu tượng quyến rũ Paris.">
+                  <span class="swatch-dot" style="background:#9A2D3C;"></span>
+                  <div><strong>#01 Velvet Rosewood</strong><span>Đỏ hồng gỗ sang chảnh</span></div>
+                </button>
+                <button type="button" class="swatch-btn" data-name="Son #02 Terracotta Silk" data-color="#B04632" data-desc="Đỏ gạch ánh cam thời thượng, cực kỳ nịnh mọi sắc da kể cả mặt mộc.">
+                  <span class="swatch-dot" style="background:#B04632;"></span>
+                  <div><strong>#02 Terracotta Silk</strong><span>Đỏ gạch thời thượng</span></div>
+                </button>
+                <button type="button" class="swatch-btn" data-name="Son #03 Rose Nude" data-color="#BC6C72" data-desc="Hồng đất dịu dàng thanh lịch — chuẩn phong cách công sở cao cấp.">
+                  <span class="swatch-dot" style="background:#BC6C72;"></span>
+                  <div><strong>#03 Rose Nude</strong><span>Hồng đất thanh lịch</span></div>
+                </button>
+                <button type="button" class="swatch-btn" data-name="Son #04 Crimson Noir" data-color="#751624" data-desc="Đỏ rượu vang trầm quyến rũ cho những buổi tiệc tối sang trọng.">
+                  <span class="swatch-dot" style="background:#751624;"></span>
+                  <div><strong>#04 Crimson Noir</strong><span>Đỏ rượu vang tiệc tối</span></div>
+                </button>
               </div>
-              <div>
-                <strong id="lipTitle">Son #01 Velvet Rosewood</strong>
-                <p id="lipDesc">Đỏ hồng gỗ quyền lực, tôn da trắng răng — biểu tượng quyến rũ Paris.</p>
+              <div class="studio-preview">
+                <div class="preview-visual" id="lipPreviewDot" style="background:#9A2D3C;"></div>
+                <div>
+                  <strong id="lipTitle">Son #01 Velvet Rosewood</strong>
+                  <p id="lipDesc">Đỏ hồng gỗ quyền lực, tôn da trắng răng — biểu tượng quyến rũ Paris.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cushion Studio -->
+            <div class="studio-card reveal">
+              <div class="studio-aura" id="cushionAura" style="background:#F3DFCE;"></div>
+              <h3>2. Chọn Tông Cushion</h3>
+              <p class="studio-sub">Hạt phấn siêu mịn ngậm tinh chất chống oxy hóa — tự động mở hộp Cushion 3D.</p>
+              <div class="swatch-grid" id="cushionSwatches">
+                <button type="button" class="swatch-btn active" data-name="Cushion #01 Ivory Glow" data-color="#F3DFCE" data-desc="Dành cho da sáng hồng — bắt sáng tự nhiên, rạng rỡ suốt 16 giờ.">
+                  <span class="swatch-dot" style="background:#F3DFCE;"></span>
+                  <div><strong>#01 Ivory Glow</strong><span>Da sáng đến trung bình sáng</span></div>
+                </button>
+                <button type="button" class="swatch-btn" data-name="Cushion #02 Natural Silk" data-color="#E7C9AF" data-desc="Tông bán chạy nhất cho da trung bình Việt Nam — che phủ mượt không lộ phấn.">
+                  <span class="swatch-dot" style="background:#E7C9AF;"></span>
+                  <div><strong>#02 Natural Silk</strong><span>Da trung bình tự nhiên</span></div>
+                </button>
+                <button type="button" class="swatch-btn" data-name="Cushion #03 Warm Honey" data-color="#D6B18E" data-desc="Tông ấm khỏe khoắn cho da ngăm sáng — nâng tông hài hòa sang trọng.">
+                  <span class="swatch-dot" style="background:#D6B18E;"></span>
+                  <div><strong>#03 Warm Honey</strong><span>Da trung bình ngăm</span></div>
+                </button>
+              </div>
+              <div class="studio-preview">
+                <div class="preview-visual" id="cushionPreview" style="background:#F3DFCE;"></div>
+                <div>
+                  <strong id="cushionTitle">Cushion #01 Ivory Glow</strong>
+                  <p id="cushionDesc">Dành cho da sáng hồng — bắt sáng tự nhiên, rạng rỡ suốt 16 giờ.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1085,13 +1269,34 @@
   </footer>
 
   <script>
-    // Ambient Spotlight on fine pointer devices
+    // Ambient Spotlight & Hero 3D Card Tilt on fine pointer devices
     const spotlight = document.getElementById('spotlight');
-    if (spotlight && window.matchMedia('(pointer: fine)').matches) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (spotlight && !prefersReduced && window.matchMedia('(pointer: fine)').matches) {
       window.addEventListener('pointermove', e => {
         spotlight.style.setProperty('--mx', e.clientX + 'px');
         spotlight.style.setProperty('--my', e.clientY + 'px');
       }, { passive: true });
+
+      document.querySelectorAll('.ed-card').forEach(card => {
+        const glare = card.querySelector('.glare');
+        const baseY = card.classList.contains('side') ? -16 : 0;
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 11;
+          const ry = (px - 0.5) * 11;
+          card.style.transform = `perspective(900px) translateY(${baseY}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          if (glare) {
+            glare.style.setProperty('--gx', `${px * 100}%`);
+            glare.style.setProperty('--gy', `${py * 100}%`);
+          }
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = baseY ? `translateY(${baseY}px)` : '';
+        });
+      });
     }
 
     // Reveal Observer
@@ -1133,6 +1338,7 @@
         document.getElementById('cushionTitle').textContent = btn.dataset.name;
         document.getElementById('cushionDesc').textContent = btn.dataset.desc;
         syncShade();
+        if (window.veloura3D) window.veloura3D.setCushionColor(btn.dataset.color, btn.dataset.name);
       });
     });
 
@@ -1141,11 +1347,12 @@
         document.querySelectorAll('#lipSwatches .swatch-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentLip = btn.dataset.name;
-        document.getElementById('lipBullet').setAttribute('fill', btn.dataset.color);
+        document.getElementById('lipPreviewDot').style.background = btn.dataset.color;
         document.getElementById('lipAura').style.background = btn.dataset.color;
         document.getElementById('lipTitle').textContent = btn.dataset.name;
         document.getElementById('lipDesc').textContent = btn.dataset.desc;
         syncShade();
+        if (window.veloura3D) window.veloura3D.setLipColor(btn.dataset.color, btn.dataset.name);
       });
     });
 
@@ -1214,6 +1421,436 @@
       syncShade();
     });
     document.getElementById('closeMakeupModal').addEventListener('click', () => modal.classList.remove('open'));
+  </script>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+
+    const stageWrap = document.getElementById('veloura3dStage');
+    const canvas = document.getElementById('veloura3dCanvas');
+    const fallbackEl = document.getElementById('stage3dFallback');
+    const modeLipBtn = document.getElementById('modeLipstick');
+    const modeCushBtn = document.getElementById('modeCushion');
+    const actionBtn = document.getElementById('btnActionPrimary');
+    const resetBtn = document.getElementById('btnReset3d');
+    const readoutEl = document.getElementById('stage3dReadout');
+
+    function showFallback() {
+      canvas.style.display = 'none';
+      fallbackEl.classList.add('show');
+    }
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      camera.position.set(0, 1.35, 5.4);
+      camera.lookAt(0, 0.25, 0);
+
+      // Procedural Luxury Studio Environment Reflections
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x160f11);
+      const envBox1 = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 6),
+        new THREE.MeshBasicMaterial({ color: 0xffeed8, side: THREE.DoubleSide })
+      );
+      envBox1.position.set(4, 4, 4);
+      envBox1.lookAt(0, 0, 0);
+      envScene.add(envBox1);
+
+      const envBox2 = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 5),
+        new THREE.MeshBasicMaterial({ color: 0xd9806c, side: THREE.DoubleSide })
+      );
+      envBox2.position.set(-5, 2, -2);
+      envBox2.lookAt(0, 0, 0);
+      envScene.add(envBox2);
+
+      const envBox3 = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xf7dfc0, side: THREE.DoubleSide })
+      );
+      envBox3.position.set(0, 6, -4);
+      envBox3.lookAt(0, 0, 0);
+      envScene.add(envBox3);
+
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+
+      // Studio Lighting
+      scene.add(new THREE.AmbientLight(0xfff1e3, 0.55));
+      const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
+      keyLight.position.set(3.8, 5.2, 4.2);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x9a2d3c, 5.5, 14);
+      rimLight.position.set(-3.2, 2.2, -2.5);
+      scene.add(rimLight);
+
+      const fillLight = new THREE.PointLight(0xe2c199, 2.4, 12);
+      fillLight.position.set(2.6, -1.2, 3.0);
+      scene.add(fillLight);
+
+      // Shared Luxury Materials
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xe2c199,
+        metalness: 0.94,
+        roughness: 0.16
+      });
+      const noirLacquerMat = new THREE.MeshPhysicalMaterial({
+        color: 0x161113,
+        metalness: 0.15,
+        roughness: 0.18,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08
+      });
+
+      // === 1. LIPSTICK 3D MODEL ===
+      const lipstickGroup = new THREE.Group();
+      scene.add(lipstickGroup);
+
+      const baseFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.51, 0.18, 48), goldMat);
+      baseFoot.position.y = -1.25;
+      lipstickGroup.add(baseFoot);
+
+      const lowerCase = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.49, 1.38, 48), noirLacquerMat);
+      lowerCase.position.y = -0.47;
+      lipstickGroup.add(lowerCase);
+
+      const collarRing = new THREE.Mesh(new THREE.CylinderGeometry(0.505, 0.505, 0.14, 48), goldMat);
+      collarRing.position.y = 0.28;
+      lipstickGroup.add(collarRing);
+
+      const twistGroup = new THREE.Group();
+      twistGroup.position.y = 0.35;
+      lipstickGroup.add(twistGroup);
+
+      const innerBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.52, 48), goldMat);
+      innerBarrel.position.y = 0.22;
+      twistGroup.add(innerBarrel);
+
+      // Slanted 38-deg Lipstick Bullet Geometry
+      const bulletGeo = new THREE.CylinderGeometry(0.30, 0.315, 0.96, 48, 24);
+      const posAttr = bulletGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = posAttr.getX(i);
+        const vy = posAttr.getY(i);
+        const vz = posAttr.getZ(i);
+        if (vy > 0.05) {
+          const factor = (vy - 0.05) / 0.43;
+          const bevelY = vy + vx * 0.48 * factor;
+          posAttr.setY(i, bevelY);
+          // Slight ergonomic lip-tip taper
+          posAttr.setZ(i, vz * (1 - 0.12 * factor));
+        }
+      }
+      bulletGeo.computeVertexNormals();
+
+      const lipVelvetMat = new THREE.MeshPhysicalMaterial({
+        color: 0x9a2d3c,
+        roughness: 0.56,
+        metalness: 0.02,
+        sheen: 0.85,
+        sheenRoughness: 0.65,
+        sheenColor: new THREE.Color(0xffc7c7)
+      });
+      const bulletMesh = new THREE.Mesh(bulletGeo, lipVelvetMat);
+      bulletMesh.position.y = 0.86;
+      twistGroup.add(bulletMesh);
+
+      // Subtle floating gold pedestal ring
+      const stageRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.012, 16, 80),
+        goldMat
+      );
+      stageRing.rotation.x = Math.PI / 2;
+      stageRing.position.y = -1.42;
+      lipstickGroup.add(stageRing);
+
+      // === 2. CUSHION COMPACT 3D MODEL ===
+      function makeCushionPoreTexture(hex) {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = hex;
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 950; i++) {
+          const x = Math.random() * 256;
+          const y = Math.random() * 256;
+          const r = 0.7 + Math.random() * 1.4;
+          ctx.fillStyle = 'rgba(70, 42, 28, 0.14)';
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const grad = ctx.createRadialGradient(128, 128, 25, 128, 128, 128);
+        grad.addColorStop(0, 'rgba(255,255,255,0.12)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.18)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const cushionGroup = new THREE.Group();
+      cushionGroup.visible = false;
+      cushionGroup.position.y = -0.25;
+      scene.add(cushionGroup);
+
+      const lowerCompact = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.22, 0.34, 64), goldMat);
+      cushionGroup.add(lowerCompact);
+
+      const innerTray = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.06, 64), noirLacquerMat);
+      innerTray.position.y = 0.16;
+      cushionGroup.add(innerTray);
+
+      const cushionMat = new THREE.MeshStandardMaterial({
+        map: makeCushionPoreTexture('#F3DFCE'),
+        roughness: 0.72,
+        metalness: 0.02
+      });
+      const cushionPad = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.09, 64), cushionMat);
+      cushionPad.position.y = 0.19;
+      cushionGroup.add(cushionPad);
+
+      // Soft Rubycell Sponge Puff floating slightly on tray rim
+      const puffMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf7eee6,
+        roughness: 0.78,
+        sheen: 0.6,
+        sheenColor: new THREE.Color(0xffffff)
+      });
+      const puffMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.11, 48), puffMat);
+      puffMesh.position.set(0.32, 0.30, 0.18);
+      puffMesh.rotation.set(0.08, 0.2, -0.14);
+      cushionGroup.add(puffMesh);
+
+      const puffRibbon = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.16), goldMat);
+      puffRibbon.position.y = 0.065;
+      puffMesh.add(puffRibbon);
+
+      // Hinged Lid with Mirror
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 0.18, -1.22);
+      cushionGroup.add(lidPivot);
+
+      const lidShell = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.16, 64), noirLacquerMat);
+      lidShell.position.set(0, 0.08, 1.22);
+      lidPivot.add(lidShell);
+
+      const lidRim = new THREE.Mesh(new THREE.TorusGeometry(1.24, 0.032, 16, 64), goldMat);
+      lidRim.rotation.x = Math.PI / 2;
+      lidRim.position.set(0, 0.08, 1.22);
+      lidPivot.add(lidRim);
+
+      const mirrorMat = new THREE.MeshStandardMaterial({
+        color: 0xf5efe6,
+        metalness: 0.98,
+        roughness: 0.05
+      });
+      const mirrorDisc = new THREE.Mesh(new THREE.CircleGeometry(1.06, 64), mirrorMat);
+      mirrorDisc.rotation.x = Math.PI / 2;
+      mirrorDisc.position.set(0, -0.005, 1.22);
+      lidPivot.add(mirrorDisc);
+
+      // === 3. FLOATING CHAMPAGNE DUST PARTICLES ===
+      const dustCount = 56;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 5.2;
+        dustPos[i * 3 + 1] = (Math.random() - 0.5) * 4.0;
+        dustPos[i * 3 + 2] = (Math.random() - 0.5) * 3.5;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({
+        color: 0xe8c782,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.72
+      });
+      const dustPoints = new THREE.Points(dustGeo, dustMat);
+      scene.add(dustPoints);
+
+      // === STATE & INTERACTION ===
+      let activeMode = 'lipstick';
+      let isLipTwisted = true;
+      let isCushionOpen = true;
+      let targetLipColor = new THREE.Color(0x9a2d3c);
+      let targetRimColor = new THREE.Color(0x9a2d3c);
+      let rotY = 0.45;
+      let rotX = 0.14;
+      let velY = 0;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let currentLipLabel = 'Son #01 Velvet Rosewood';
+      let currentCushionLabel = 'Cushion #01 Ivory Glow';
+
+      function updateToolbarState() {
+        if (activeMode === 'lipstick') {
+          modeLipBtn.classList.add('active');
+          modeCushBtn.classList.remove('active');
+          actionBtn.textContent = isLipTwisted ? 'Thu Lõi Son Xuống' : 'Vặn Lõi Son Lên';
+          actionBtn.classList.toggle('active', isLipTwisted);
+          readoutEl.innerHTML = `Đang hiển thị: <strong>${currentLipLabel}</strong>`;
+        } else {
+          modeCushBtn.classList.add('active');
+          modeLipBtn.classList.remove('active');
+          actionBtn.textContent = isCushionOpen ? 'Đóng Nắp Gương' : 'Mở Nắp Gương';
+          actionBtn.classList.toggle('active', isCushionOpen);
+          readoutEl.innerHTML = `Đang hiển thị: <strong>${currentCushionLabel}</strong>`;
+        }
+      }
+
+      function switchMode(mode) {
+        activeMode = mode;
+        lipstickGroup.visible = mode === 'lipstick';
+        cushionGroup.visible = mode === 'cushion';
+        if (mode === 'cushion') {
+          rotX = 0.34;
+          rotY = 0.32;
+        } else {
+          rotX = 0.14;
+          rotY = 0.45;
+        }
+        updateToolbarState();
+      }
+
+      modeLipBtn.addEventListener('click', () => switchMode('lipstick'));
+      modeCushBtn.addEventListener('click', () => switchMode('cushion'));
+
+      actionBtn.addEventListener('click', () => {
+        if (activeMode === 'lipstick') {
+          isLipTwisted = !isLipTwisted;
+        } else {
+          isCushionOpen = !isCushionOpen;
+        }
+        updateToolbarState();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        rotY = activeMode === 'lipstick' ? 0.45 : 0.32;
+        rotX = activeMode === 'lipstick' ? 0.14 : 0.34;
+        velY = 0;
+      });
+
+      window.veloura3D = {
+        setLipColor(hex, label) {
+          currentLipLabel = label;
+          targetLipColor.set(hex);
+          targetRimColor.set(hex);
+          isLipTwisted = true;
+          switchMode('lipstick');
+        },
+        setCushionColor(hex, label) {
+          currentCushionLabel = label;
+          cushionMat.map?.dispose();
+          cushionMat.map = makeCushionPoreTexture(hex);
+          cushionMat.needsUpdate = true;
+          targetRimColor.set(hex);
+          isCushionOpen = true;
+          switchMode('cushion');
+        }
+      };
+
+      // Pointer drag 360 rotation (safe for mobile vertical scroll via touch-action: pan-y)
+      canvas.addEventListener('pointerdown', e => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velY = 0;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        rotY += dx * 0.011;
+        rotX = Math.max(-0.45, Math.min(0.85, rotX + dy * 0.007));
+        velY = dx * 0.004;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      // Responsive Resize
+      function handleResize() {
+        const box = canvas.parentElement;
+        if (!box) return;
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        if (w > 0 && h > 0) {
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+      }
+      handleResize();
+      window.addEventListener('resize', handleResize);
+
+      // Pause render loop when offscreen
+      let isStageVisible = true;
+      const stageObs = new IntersectionObserver(entries => {
+        isStageVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      stageObs.observe(stageWrap);
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isStageVisible) return;
+
+        const t = clock.getElapsedTime();
+
+        if (!isDragging) {
+          if (!reduceMotion) rotY += 0.0038;
+          rotY += velY;
+          velY *= 0.92;
+        }
+
+        // Smooth PBR color & rim transitions
+        lipVelvetMat.color.lerp(targetLipColor, 0.12);
+        rimLight.color.lerp(targetRimColor, 0.1);
+
+        // Animate Lipstick twist & float
+        const targetTwistY = isLipTwisted ? 0.35 : -0.42;
+        const targetTwistRot = isLipTwisted ? Math.PI * 1.15 : 0;
+        twistGroup.position.y += (targetTwistY - twistGroup.position.y) * 0.1;
+        twistGroup.rotation.y += (targetTwistRot - twistGroup.rotation.y) * 0.1;
+        lipstickGroup.rotation.y = rotY;
+        lipstickGroup.rotation.x = rotX;
+        lipstickGroup.position.y = reduceMotion ? 0 : Math.sin(t * 1.4) * 0.05;
+
+        // Animate Cushion hinge & puff lift
+        const targetLidAngle = isCushionOpen ? -1.82 : 0;
+        lidPivot.rotation.x += (targetLidAngle - lidPivot.rotation.x) * 0.1;
+        const targetPuffY = isCushionOpen ? 0.34 + (reduceMotion ? 0 : Math.sin(t * 1.8) * 0.025) : 0.22;
+        puffMesh.position.y += (targetPuffY - puffMesh.position.y) * 0.12;
+        cushionGroup.rotation.y = rotY;
+        cushionGroup.rotation.x = rotX;
+
+        if (!reduceMotion) {
+          dustPoints.rotation.y = t * 0.04;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      updateToolbarState();
+      animate();
+    } catch (err) {
+      console.warn('3D WebGL fallback active:', err);
+      showFallback();
+    }
   </script>
 </body>
 </html>
