@@ -433,12 +433,12 @@
     .anatomy-readout h3 { font-size: 22px; margin-bottom: 8px; }
     .anatomy-readout p { font-size: 14px; color: var(--ink-muted); }
 
-    /* Live Interactive Device Simulator */
+    /* Live Interactive 3D Device Simulator */
     .sim-shell {
       background: var(--graphite);
       color: #F4F5F7;
       border-radius: 28px;
-      padding: 32px 20px;
+      padding: 26px 18px;
       box-shadow: var(--shadow);
     }
     .sim-switch {
@@ -446,7 +446,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .sim-tab {
       padding: 11px 20px;
@@ -464,12 +464,116 @@
       color: #FFF;
       border-color: var(--rosegold);
     }
+    .sim-3d-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .aura-3d-stage {
+      background: radial-gradient(circle at 50% 45%, #232833 0%, #101318 78%);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .aura-3d-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .aura-3d-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #F0B6A8;
+      background: rgba(194, 122, 106, 0.16);
+      border: 1px solid rgba(240, 182, 168, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .aura-3d-box {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, rgba(194, 122, 106, 0.14), rgba(14, 17, 22, 0.94) 72%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    #aura3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #aura3dCanvas:active { cursor: grabbing; }
+    .aura-3d-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 20, 25, 0.84);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #F0B6A8;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .aura-3d-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      text-align: center;
+      color: #B8BEC8;
+      font-size: 13px;
+    }
+    .aura-3d-fallback.show { display: flex; }
+    .aura-3d-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .aura-3d-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a3d-btn {
+      background: rgba(255,255,255,0.07);
+      color: #F4F5F7;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .a3d-btn:hover { border-color: #F0B6A8; color: #F0B6A8; }
+    .a3d-btn.active {
+      background: linear-gradient(135deg, var(--rosegold), var(--rosegold-dark));
+      border-color: var(--rosegold);
+      color: #FFF;
+    }
     .sim-pane { display: none; }
     .sim-pane.active {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
+      gap: 18px;
+      align-content: start;
     }
     .sim-visual {
       background: rgba(255,255,255,0.05);
@@ -699,7 +803,6 @@
       .container { padding: 0 24px; }
       .bento-grid { grid-template-columns: repeat(3, 1fr); }
       .bento-photo { grid-row: span 2; aspect-ratio: auto; }
-      .sim-pane.active { grid-template-columns: 0.95fr 1.05fr; }
     }
 
     @media (min-width: 960px) {
@@ -711,8 +814,10 @@
       .hero { padding: 54px 0 76px; }
       .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
       .anatomy-grid { grid-template-columns: 1.05fr 0.95fr; gap: 34px; }
+      .sim-3d-layout { grid-template-columns: 1.08fr 0.92fr; gap: 26px; }
+      .aura-3d-box { min-height: 410px; }
       .order-grid { grid-template-columns: 1.05fr 0.95fr; gap: 34px; }
-      .sim-shell { padding: 42px 36px; }
+      .sim-shell { padding: 36px 32px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -843,63 +948,90 @@
           <p>Chuyển qua lại giữa AuraCurl & AuraClean và bấm chọn các mức công suất thực tế.</p>
         </div>
 
-        <div class="sim-shell reveal">
+        <div class="sim-shell reveal" id="aura3dStage">
           <div class="sim-switch">
-            <button type="button" class="sim-tab active" data-sim="curl">AuraCurl Pro · Bấm Mi Nhiệt</button>
-            <button type="button" class="sim-tab" data-sim="clean">AuraClean · Rửa Mặt Sóng Âm</button>
+            <button type="button" class="sim-tab active" data-sim="curl">AuraCurl Pro · Bấm Mi Nhiệt 3D</button>
+            <button type="button" class="sim-tab" data-sim="clean">AuraClean · Rửa Mặt Sóng Âm 3D</button>
           </div>
 
-          <!-- AuraCurl Simulator -->
-          <div class="sim-pane active" id="sim-curl">
-            <div class="sim-visual">
-              <svg width="132" height="132" viewBox="0 0 132 132" style="margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="66" cy="66" r="54" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
-                <circle id="heatArc" cx="66" cy="66" r="54" fill="none" stroke="#E89E8E" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="170" transform="rotate(-90 66 66)" style="transition:all 0.45s ease;"/>
-                <text id="heatText" x="66" y="72" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">65°C</text>
-              </svg>
-              <div class="temp-buttons" id="tempBtns">
-                <button type="button" class="mode-btn active" data-temp="65°C" data-offset="170" data-color="#E89E8E" data-target="Mi mỏng, yếu hoặc nối mi nhẹ" data-hold="18 Giờ">65°C · Dịu</button>
-                <button type="button" class="mode-btn" data-temp="75°C" data-offset="95" data-color="#D47D6A" data-target="Hàng mi trung bình hằng ngày" data-hold="24 Giờ">75°C · Chuẩn</button>
-                <button type="button" class="mode-btn" data-temp="85°C" data-offset="25" data-color="#C25945" data-target="Mi dày, cứng khó vào nếp" data-hold="24H+ Mascara">85°C · Cao</button>
+          <div class="sim-3d-layout">
+            <!-- 3D Precision Beauty Tech Stage -->
+            <div class="aura-3d-stage">
+              <div class="aura-3d-top">
+                <span class="aura-3d-badge">WebGL 3D · EXPLODED VIEW</span>
+                <span class="mono" id="aura3dModeTag" style="font-size:11.5px; color:#C5CAD2;">AuraCurl · 65°C</span>
+              </div>
+              <div class="aura-3d-box">
+                <canvas id="aura3dCanvas" aria-label="Mô hình 3D tách lớp thiết bị AURA LIFT"></canvas>
+                <div class="aura-3d-fallback" id="aura3dFallback">
+                  <strong style="color:#F0B6A8;">Chế độ xem nhẹ đang bật</strong>
+                  <span>Điều chỉnh các thông số nhiệt độ & sóng âm bên cạnh.</span>
+                </div>
+                <span class="aura-3d-hint">⇄ Kéo để xoay 360° · Bấm Tách Lớp 3D</span>
+              </div>
+              <div class="aura-3d-toolbar">
+                <div class="aura-3d-actions">
+                  <button type="button" class="a3d-btn" id="btnExplode3d">Tách Lớp 3D (Exploded View)</button>
+                  <button type="button" class="a3d-btn" id="btnResetAura3d">Đặt Lại Góc Nhìn</button>
+                </div>
               </div>
             </div>
-            <div class="sim-info">
-              <h3>AuraCurl Pro — Điều Nhiệt Chính Xác</h3>
-              <p id="curlDesc">Mức 65°C tỏa nhiệt êm dịu, bảo vệ sợi mi mỏng manh không bị khô giòn, giúp hàng mi cong vút tự nhiên chỉ sau 1 lần chuốt.</p>
-              <div class="sim-specs">
-                <div class="sim-kpi"><strong id="curlTarget">Mi mỏng yếu</strong><span>Khuyên dùng cho</span></div>
-                <div class="sim-kpi"><strong id="curlHold">18 Giờ</strong><span>Độ giữ cong mi</span></div>
-              </div>
-            </div>
-          </div>
 
-          <!-- AuraClean Simulator -->
-          <div class="sim-pane" id="sim-clean">
-            <div class="sim-visual">
-              <div class="wave-bars" id="waveBars">
-                <div class="w-bar" style="height:24px;"></div>
-                <div class="w-bar" style="height:40px;"></div>
-                <div class="w-bar" style="height:56px;"></div>
-                <div class="w-bar" style="height:42px;"></div>
-                <div class="w-bar" style="height:64px;"></div>
-                <div class="w-bar" style="height:36px;"></div>
-                <div class="w-bar" style="height:28px;"></div>
+            <!-- Simulator Controls -->
+            <div>
+              <!-- AuraCurl Simulator -->
+              <div class="sim-pane active" id="sim-curl">
+                <div class="sim-visual">
+                  <svg width="120" height="120" viewBox="0 0 132 132" style="margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="66" cy="66" r="54" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+                    <circle id="heatArc" cx="66" cy="66" r="54" fill="none" stroke="#E89E8E" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="170" transform="rotate(-90 66 66)" style="transition:all 0.45s ease;"/>
+                    <text id="heatText" x="66" y="72" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">65°C</text>
+                  </svg>
+                  <div class="temp-buttons" id="tempBtns">
+                    <button type="button" class="mode-btn active" data-temp="65°C" data-offset="170" data-color="#E89E8E" data-target="Mi mỏng, yếu hoặc nối mi nhẹ" data-hold="18 Giờ" data-heat="0.35">65°C · Dịu</button>
+                    <button type="button" class="mode-btn" data-temp="75°C" data-offset="95" data-color="#D47D6A" data-target="Hàng mi trung bình hằng ngày" data-hold="24 Giờ" data-heat="0.72">75°C · Chuẩn</button>
+                    <button type="button" class="mode-btn" data-temp="85°C" data-offset="25" data-color="#C25945" data-target="Mi dày, cứng khó vào nếp" data-hold="24H+ Mascara" data-heat="1.15">85°C · Cao</button>
+                  </div>
+                </div>
+                <div class="sim-info">
+                  <h3>AuraCurl Pro — Điều Nhiệt Chính Xác</h3>
+                  <p id="curlDesc">Mức 65°C tỏa nhiệt êm dịu, bảo vệ sợi mi mỏng manh không bị khô giòn, giúp hàng mi cong vút tự nhiên chỉ sau 1 lần chuốt.</p>
+                  <div class="sim-specs">
+                    <div class="sim-kpi"><strong id="curlTarget">Mi mỏng yếu</strong><span>Khuyên dùng cho</span></div>
+                    <div class="sim-kpi"><strong id="curlHold">18 Giờ</strong><span>Độ giữ cong mi</span></div>
+                  </div>
+                </div>
               </div>
-              <div class="mono" id="rpmReadout" style="font-size:20px; color:#F0B6A8; font-weight:700;">5,500 RPM</div>
-              <div class="level-buttons" id="levelBtns">
-                <button type="button" class="mode-btn" data-lv="1" data-rpm="4,500 RPM" data-use="Vùng da mắt & da nhạy cảm" data-clean="96.0%">Lv 1</button>
-                <button type="button" class="mode-btn active" data-lv="2" data-rpm="5,500 RPM" data-use="Làm sạch dịu nhẹ buổi sáng" data-clean="97.5%">Lv 2</button>
-                <button type="button" class="mode-btn" data-lv="3" data-rpm="6,800 RPM" data-use="Tẩy sạch bụi mịn & kem chống nắng" data-clean="98.6%">Lv 3</button>
-                <button type="button" class="mode-btn" data-lv="4" data-rpm="7,600 RPM" data-use="Làm sạch sâu vùng chữ T & đầu đen" data-clean="99.1%">Lv 4</button>
-                <button type="button" class="mode-btn" data-lv="5" data-rpm="8,500 RPM" data-use="Sạch sâu lớp makeup & massage nâng cơ" data-clean="99.5%">Lv 5</button>
-              </div>
-            </div>
-            <div class="sim-info">
-              <h3>AuraClean — Sóng Âm T-Sonic 5 Cấp Độ</h3>
-              <p id="cleanDesc">Tần số 5,500 nhịp/phút đánh bật bã nhờn nhẹ nhàng buổi sáng, giữ nguyên độ ẩm tự nhiên mà không gây chà xát kéo giãn da.</p>
-              <div class="sim-specs">
-                <div class="sim-kpi"><strong id="cleanUse">Buổi sáng dịu nhẹ</strong><span>Chế độ tối ưu</span></div>
-                <div class="sim-kpi"><strong id="cleanPct">97.5%</strong><span>Hiệu quả làm sạch</span></div>
+
+              <!-- AuraClean Simulator -->
+              <div class="sim-pane" id="sim-clean">
+                <div class="sim-visual">
+                  <div class="wave-bars" id="waveBars">
+                    <div class="w-bar" style="height:24px;"></div>
+                    <div class="w-bar" style="height:40px;"></div>
+                    <div class="w-bar" style="height:56px;"></div>
+                    <div class="w-bar" style="height:42px;"></div>
+                    <div class="w-bar" style="height:64px;"></div>
+                    <div class="w-bar" style="height:36px;"></div>
+                    <div class="w-bar" style="height:28px;"></div>
+                  </div>
+                  <div class="mono" id="rpmReadout" style="font-size:20px; color:#F0B6A8; font-weight:700;">5,500 RPM</div>
+                  <div class="level-buttons" id="levelBtns">
+                    <button type="button" class="mode-btn" data-lv="1" data-rpm="4,500 RPM" data-use="Vùng da mắt & da nhạy cảm" data-clean="96.0%">Lv 1</button>
+                    <button type="button" class="mode-btn active" data-lv="2" data-rpm="5,500 RPM" data-use="Làm sạch dịu nhẹ buổi sáng" data-clean="97.5%">Lv 2</button>
+                    <button type="button" class="mode-btn" data-lv="3" data-rpm="6,800 RPM" data-use="Tẩy sạch bụi mịn & kem chống nắng" data-clean="98.6%">Lv 3</button>
+                    <button type="button" class="mode-btn" data-lv="4" data-rpm="7,600 RPM" data-use="Làm sạch sâu vùng chữ T & đầu đen" data-clean="99.1%">Lv 4</button>
+                    <button type="button" class="mode-btn" data-lv="5" data-rpm="8,500 RPM" data-use="Sạch sâu lớp makeup & massage nâng cơ" data-clean="99.5%">Lv 5</button>
+                  </div>
+                </div>
+                <div class="sim-info">
+                  <h3>AuraClean — Sóng Âm T-Sonic 5 Cấp Độ</h3>
+                  <p id="cleanDesc">Tần số 5,500 nhịp/phút đánh bật bã nhờn nhẹ nhàng buổi sáng, giữ nguyên độ ẩm tự nhiên mà không gây chà xát kéo giãn da.</p>
+                  <div class="sim-specs">
+                    <div class="sim-kpi"><strong id="cleanUse">Buổi sáng dịu nhẹ</strong><span>Chế độ tối ưu</span></div>
+                    <div class="sim-kpi"><strong id="cleanPct">97.5%</strong><span>Hiệu quả làm sạch</span></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1133,6 +1265,7 @@
         tab.classList.add('active');
         document.querySelectorAll('.sim-pane').forEach(p => p.classList.remove('active'));
         document.getElementById('sim-' + tab.dataset.sim).classList.add('active');
+        if (window.aura3D) window.aura3D.setDevice(tab.dataset.sim);
       });
     });
 
@@ -1147,6 +1280,7 @@
         document.getElementById('curlHold').textContent = btn.dataset.hold;
         document.getElementById('curlDesc').textContent =
           `Mức ${btn.dataset.temp} tối ưu cho ${btn.dataset.target.toLowerCase()}, giữ hàng mi cong tự nhiên suốt ${btn.dataset.hold}.`;
+        if (window.aura3D) window.aura3D.setHeat(Number(btn.dataset.heat), btn.dataset.temp, btn.dataset.color);
       });
     });
 
@@ -1171,6 +1305,7 @@
         document.getElementById('cleanPct').textContent = btn.dataset.clean;
         document.getElementById('cleanDesc').textContent =
           `Tần số ${btn.dataset.rpm} đạt hiệu quả làm sạch ${btn.dataset.clean}, lý tưởng cho ${btn.dataset.use.toLowerCase()}.`;
+        if (window.aura3D) window.aura3D.setSonicLevel(lv, btn.dataset.rpm);
       });
     });
 
@@ -1196,6 +1331,378 @@
       e.target.reset();
     });
     document.getElementById('closeDeviceModal').addEventListener('click', () => modal.classList.remove('open'));
+  </script>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+
+    const stageWrap = document.getElementById('aura3dStage');
+    const canvas = document.getElementById('aura3dCanvas');
+    const fallbackEl = document.getElementById('aura3dFallback');
+    const btnExplode = document.getElementById('btnExplode3d');
+    const btnReset = document.getElementById('btnResetAura3d');
+    const modeTagEl = document.getElementById('aura3dModeTag');
+
+    function showFallback() {
+      canvas.style.display = 'none';
+      fallbackEl.classList.add('show');
+    }
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      camera.position.set(0, 0.7, 5.8);
+      camera.lookAt(0, 0.05, 0);
+
+      // Studio Reflections
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x141820);
+      const p1 = new THREE.Mesh(new THREE.PlaneGeometry(12, 7), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+      p1.position.set(4, 4, 4);
+      p1.lookAt(0, 0, 0);
+      envScene.add(p1);
+      const p2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), new THREE.MeshBasicMaterial({ color: 0xf0b6a8, side: THREE.DoubleSide }));
+      p2.position.set(-4, 2, -2);
+      p2.lookAt(0, 0, 0);
+      envScene.add(p2);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+
+      scene.add(new THREE.AmbientLight(0xf3f5f8, 0.7));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+      keyLight.position.set(3.5, 5, 4);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xd48e7e, 4.5, 14);
+      rimLight.position.set(-3, 2, -2.5);
+      scene.add(rimLight);
+
+      // Shared Materials
+      const pearlWhiteMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf7f7f9,
+        roughness: 0.16,
+        metalness: 0.06,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08
+      });
+      const roseGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xd48e7e,
+        metalness: 0.92,
+        roughness: 0.18
+      });
+      const chipEmeraldMat = new THREE.MeshStandardMaterial({
+        color: 0x157a54,
+        metalness: 0.35,
+        roughness: 0.32
+      });
+      const batterySteelMat = new THREE.MeshStandardMaterial({
+        color: 0xb9c0ca,
+        metalness: 0.85,
+        roughness: 0.25
+      });
+
+      // === 1. AURACURL PRO 3D (EXPLODED INTO 4 PARTS ON Y) ===
+      const curlGroup = new THREE.Group();
+      scene.add(curlGroup);
+
+      // Part A: USB-C Bottom Cap
+      const curlCap = new THREE.Group();
+      const capCylinder = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.25, 0.26, 40), roseGoldMat);
+      curlCap.add(capCylinder);
+      const usbPort = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.08), batterySteelMat);
+      usbPort.position.y = -0.14;
+      curlCap.add(usbPort);
+      curlGroup.add(curlCap);
+
+      // Part B: Internal Battery & Thermal Chip
+      const curlCore = new THREE.Group();
+      const batteryCell = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.05, 32), batterySteelMat);
+      curlCore.add(batteryCell);
+      const pcbChip = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.36, 0.08), chipEmeraldMat);
+      pcbChip.position.set(0, 0.56, 0.08);
+      curlCore.add(pcbChip);
+      curlGroup.add(curlCore);
+
+      // Part C: Pearl Outer Shell
+      const curlShell = new THREE.Group();
+      const shellTube = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.27, 1.72, 48, 1, true), pearlWhiteMat);
+      shellTube.material.side = THREE.DoubleSide;
+      curlShell.add(shellTube);
+      const midRing = new THREE.Mesh(new THREE.TorusGeometry(0.285, 0.022, 16, 48), roseGoldMat);
+      midRing.rotation.x = Math.PI / 2;
+      midRing.position.y = 0.72;
+      curlShell.add(midRing);
+      const powerBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.05, 24), roseGoldMat);
+      powerBtn.rotation.x = Math.PI / 2;
+      powerBtn.position.set(0, 0.15, 0.28);
+      curlShell.add(powerBtn);
+      curlGroup.add(curlShell);
+
+      // Part D: Curved Heated Silicone Wand
+      const curlHead = new THREE.Group();
+      const neckHolder = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.36, 40), roseGoldMat);
+      neckHolder.position.y = -0.12;
+      curlHead.add(neckHolder);
+
+      const heatStripMat = new THREE.MeshStandardMaterial({
+        color: 0xe89e8e,
+        emissive: 0xe89e8e,
+        emissiveIntensity: 0.38,
+        roughness: 0.35
+      });
+      const curvedWandGeo = new THREE.CylinderGeometry(0.11, 0.14, 0.78, 32, 16);
+      const wPos = curvedWandGeo.attributes.position;
+      for (let i = 0; i < wPos.count; i++) {
+        const y = wPos.getY(i);
+        const z = wPos.getZ(i);
+        const norm = (y + 0.39) / 0.78;
+        wPos.setZ(i, z + Math.pow(norm, 2) * 0.18);
+      }
+      curvedWandGeo.computeVertexNormals();
+      const wandMesh = new THREE.Mesh(curvedWandGeo, heatStripMat);
+      wandMesh.position.y = 0.38;
+      curlHead.add(wandMesh);
+      curlGroup.add(curlHead);
+
+      // === 2. AURACLEAN SONIC 3D (EXPLODED INTO 4 LAYERS ON Z + 3D RIPPLES) ===
+      function makeBristleTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F2D6CE';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 16; y < 240; y += 12) {
+          for (let x = 16; x < 240; x += 12) {
+            ctx.fillStyle = 'rgba(183, 122, 108, 0.42)';
+            ctx.beginPath();
+            ctx.arc(x, y, 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      }
+
+      const cleanGroup = new THREE.Group();
+      cleanGroup.visible = false;
+      scene.add(cleanGroup);
+
+      const siliconeBlushMat = new THREE.MeshPhysicalMaterial({
+        map: makeBristleTexture(),
+        roughness: 0.62,
+        sheen: 0.5,
+        sheenColor: new THREE.Color(0xffffff)
+      });
+      const siliconeBackMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf4ded8,
+        roughness: 0.55
+      });
+
+      const cleanFront = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.18, 56), siliconeBlushMat);
+      cleanFront.rotation.x = Math.PI / 2;
+      cleanFront.scale.set(0.84, 1, 1.08);
+      cleanGroup.add(cleanFront);
+
+      const cleanFrame = new THREE.Mesh(new THREE.TorusGeometry(1.04, 0.08, 20, 64), roseGoldMat);
+      cleanFrame.scale.set(0.84, 1.08, 1);
+      cleanGroup.add(cleanFrame);
+
+      const cleanMotor = new THREE.Group();
+      const motorDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 36), chipEmeraldMat);
+      motorDisc.rotation.x = Math.PI / 2;
+      cleanMotor.add(motorDisc);
+      const rotorWeight = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.28, 24), batterySteelMat);
+      rotorWeight.rotation.x = Math.PI / 2;
+      cleanMotor.add(rotorWeight);
+      cleanGroup.add(cleanMotor);
+
+      const cleanBack = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.16, 56), siliconeBackMat);
+      cleanBack.rotation.x = Math.PI / 2;
+      cleanBack.scale.set(0.84, 1, 1.08);
+      cleanGroup.add(cleanBack);
+
+      const sonicRings = [0, 1, 2, 3].map(idx => {
+        const mat = new THREE.MeshBasicMaterial({
+          color: 0xf0b6a8,
+          transparent: true,
+          opacity: 0.6,
+          side: THREE.DoubleSide
+        });
+        const mesh = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.09, 64), mat);
+        mesh.scale.set(0.84, 1.08, 1);
+        cleanGroup.add(mesh);
+        return { mesh, mat, phase: idx * 0.25 };
+      });
+
+      let activeDevice = 'curl';
+      let isExploded = false;
+      let sonicLevel = 2;
+      let targetHeatIntensity = 0.35;
+      let targetHeatColor = new THREE.Color('#E89E8E');
+      let currentTempLabel = '65°C';
+      let currentRpmLabel = '5,500 RPM';
+      let rotY = 0.45;
+      let rotX = 0.18;
+      let velY = 0;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function updateTag() {
+        const suffix = isExploded ? ' · Tách Lớp 3D' : '';
+        modeTagEl.textContent = activeDevice === 'curl'
+          ? `AuraCurl · ${currentTempLabel}${suffix}`
+          : `AuraClean · ${currentRpmLabel}${suffix}`;
+      }
+
+      btnExplode.addEventListener('click', () => {
+        isExploded = !isExploded;
+        btnExplode.classList.toggle('active', isExploded);
+        btnExplode.textContent = isExploded ? 'Thu Gọn Thiết Bị' : 'Tách Lớp 3D (Exploded View)';
+        if (isExploded) {
+          rotY = 0.65;
+          rotX = 0.22;
+        }
+        updateTag();
+      });
+
+      btnReset.addEventListener('click', () => {
+        rotY = 0.45;
+        rotX = 0.18;
+        velY = 0;
+      });
+
+      window.aura3D = {
+        setDevice(dev) {
+          activeDevice = dev;
+          curlGroup.visible = dev === 'curl';
+          cleanGroup.visible = dev === 'clean';
+          rotY = dev === 'curl' ? 0.45 : 0.35;
+          rotX = dev === 'curl' ? 0.18 : 0.12;
+          updateTag();
+        },
+        setHeat(intensity, tempLabel, hex) {
+          targetHeatIntensity = intensity;
+          currentTempLabel = tempLabel;
+          targetHeatColor.set(hex);
+          updateTag();
+        },
+        setSonicLevel(lv, rpmLabel) {
+          sonicLevel = lv;
+          currentRpmLabel = rpmLabel;
+          updateTag();
+        }
+      };
+
+      canvas.addEventListener('pointerdown', e => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velY = 0;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        rotY += dx * 0.011;
+        rotX = Math.max(-0.5, Math.min(0.65, rotX + dy * 0.007));
+        velY = dx * 0.004;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      function handleResize() {
+        const box = canvas.parentElement;
+        if (!box) return;
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        if (w > 0 && h > 0) {
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+      }
+      handleResize();
+      window.addEventListener('resize', handleResize);
+
+      let isVisible = true;
+      const obs3d = new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      obs3d.observe(stageWrap);
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isVisible) return;
+
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+
+        if (!isDragging) {
+          if (!reduceMotion) rotY += 0.004;
+          rotY += velY;
+          velY *= 0.92;
+        }
+
+        heatStripMat.color.lerp(targetHeatColor, 0.12);
+        heatStripMat.emissive.lerp(targetHeatColor, 0.12);
+        heatStripMat.emissiveIntensity += (targetHeatIntensity - heatStripMat.emissiveIntensity) * 0.1;
+        rimLight.color.lerp(targetHeatColor, 0.08);
+
+        const capTargetY = isExploded ? -1.62 : -1.16;
+        const coreTargetY = isExploded ? -0.45 : -0.30;
+        const shellTargetY = isExploded ? 0.25 : -0.22;
+        const headTargetY = isExploded ? 1.52 : 0.88;
+        curlCap.position.y += (capTargetY - curlCap.position.y) * 0.12;
+        curlCore.position.y += (coreTargetY - curlCore.position.y) * 0.12;
+        curlShell.position.y += (shellTargetY - curlShell.position.y) * 0.12;
+        curlHead.position.y += (headTargetY - curlHead.position.y) * 0.12;
+        curlGroup.rotation.y = rotY;
+        curlGroup.rotation.x = rotX;
+
+        const fZ = isExploded ? 0.92 : 0.12;
+        const rZ = isExploded ? 0.30 : 0.0;
+        const mZ = isExploded ? -0.28 : 0.0;
+        const bZ = isExploded ? -0.92 : -0.12;
+        cleanFront.position.z += (fZ - cleanFront.position.z) * 0.12;
+        cleanFrame.position.z += (rZ - cleanFrame.position.z) * 0.12;
+        cleanMotor.position.z += (mZ - cleanMotor.position.z) * 0.12;
+        cleanBack.position.z += (bZ - cleanBack.position.z) * 0.12;
+        cleanMotor.rotation.z = t * (3 + sonicLevel * 2);
+
+        const vibAmp = reduceMotion ? 0 : (0.004 + sonicLevel * 0.0025);
+        cleanGroup.position.x = activeDevice === 'clean' ? Math.sin(t * (25 + sonicLevel * 8)) * vibAmp : 0;
+        cleanGroup.rotation.y = rotY;
+        cleanGroup.rotation.x = rotX;
+
+        const rippleSpeed = 0.28 + sonicLevel * 0.11;
+        sonicRings.forEach(r => {
+          r.phase = (r.phase + dt * rippleSpeed) % 1;
+          const sc = 1 + r.phase * (0.35 + sonicLevel * 0.08);
+          r.mesh.scale.set(0.84 * sc, 1.08 * sc, 1);
+          r.mat.opacity = reduceMotion ? 0.25 : (1 - r.phase) * 0.65;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    } catch (err) {
+      console.warn('3D Device fallback active:', err);
+      showFallback();
+    }
   </script>
 </body>
 </html>

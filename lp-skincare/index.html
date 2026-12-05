@@ -623,20 +623,130 @@
     }
     .ba-stat p { font-size: 13.5px; color: var(--ink-muted); }
 
-    /* 3-Layer Epidermis Penetration Explorer */
+    /* 3D Serum Atelier + 3-Layer Epidermis Explorer */
     .layer-explorer {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
+      gap: 24px;
+      align-items: stretch;
     }
-    .layer-buttons { display: grid; gap: 12px; }
+    .serum-3d-wrap {
+      background: radial-gradient(circle at 50% 42%, #233B31 0%, #111F19 80%);
+      border: 1px solid rgba(194, 155, 82, 0.35);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      color: #FBF9F4;
+      display: flex;
+      flex-direction: column;
+    }
+    .serum-3d-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .serum-3d-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E8C782;
+      background: rgba(232, 199, 130, 0.12);
+      border: 1px solid rgba(232, 199, 130, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .serum-3d-box {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      flex: 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(232, 199, 130, 0.16), rgba(14, 27, 22, 0.94) 72%);
+      border: 1px solid rgba(232, 199, 130, 0.16);
+    }
+    #lumiere3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #lumiere3dCanvas:active { cursor: grabbing; }
+    .serum-3d-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 31, 25, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 199, 130, 0.3);
+      color: #E8C782;
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .serum-3d-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: #D7D2C8;
+      font-size: 13px;
+    }
+    .serum-3d-fallback.show { display: flex; }
+    .serum-3d-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .serum-3d-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .s3d-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FBF9F4;
+      border: 1px solid rgba(232, 199, 130, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .s3d-btn:hover { border-color: #E8C782; color: #E8C782; }
+    .s3d-btn.active {
+      background: linear-gradient(135deg, #CFA65A, #9B7732);
+      color: #111F19;
+      border-color: #E8C782;
+    }
+    .layer-stack {
+      display: grid;
+      gap: 16px;
+    }
+    .layer-buttons { display: grid; gap: 10px; }
     .layer-btn {
       text-align: left;
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 15px 18px;
       cursor: pointer;
       transition: all 0.25s var(--ease);
       display: flex;
@@ -653,28 +763,28 @@
     }
     .layer-btn .l-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--gold);
       line-height: 1;
     }
-    .layer-btn h4 { font-size: 15.5px; margin-bottom: 3px; }
-    .layer-btn p { font-size: 13px; color: var(--ink-muted); }
+    .layer-btn h4 { font-size: 15px; margin-bottom: 3px; }
+    .layer-btn p { font-size: 12.5px; color: var(--ink-muted); }
     .layer-btn.active p { color: #D7D2C8; }
 
     .layer-stage {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
+      border-radius: 22px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
     .skin-svg-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
     }
     .skin-svg { width: 100%; height: auto; display: block; }
     .skin-band { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
@@ -682,7 +792,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .l-kpi {
       background: var(--bg);
@@ -1007,7 +1117,8 @@
       .sticky-cta { display: none; }
       .hero { padding: 54px 0 76px; }
       .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
-      .layer-explorer { grid-template-columns: 0.95fr 1.05fr; gap: 36px; }
+      .layer-explorer { grid-template-columns: 1.05fr 0.95fr; gap: 30px; }
+      .serum-3d-box { min-height: 440px; }
       .offer-grid { grid-template-columns: 1.05fr 0.95fr; gap: 36px; }
       .clinical-panel { padding: 48px 40px; }
     }
@@ -1179,63 +1290,89 @@
       </div>
     </section>
 
-    <!-- 3-LAYER EPIDERMIS EXPLORER -->
+    <!-- 3D SERUM ATELIER & 3-LAYER EPIDERMIS EXPLORER -->
     <section id="tham-thau">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">Cơ Chế Dược Mỹ Phẩm</span>
-          <h2>Khám Phá Hành Trình Thẩm Thấu 3 Tầng Biểu Bì</h2>
-          <p>Chạm vào từng tầng da bên dưới để xem cách bộ tứ hoạt chất xử lý gốc nám và phục hồi collagen.</p>
+          <span class="section-kicker">3D Clinical Atelier · Cơ Chế Dược Mỹ Phẩm</span>
+          <h2>Xoay Chai Serum 3D & Khám Phá 3 Tầng Thẩm Thấu</h2>
+          <p>Xoay 360° chai thủy tinh hổ phách, thử hiệu ứng nhỏ giọt tinh chất và chạm từng tầng da bên cạnh.</p>
         </div>
 
         <div class="layer-explorer reveal">
-          <div class="layer-buttons" id="layerBtns">
-            <button type="button" class="layer-btn active" data-layer="0">
-              <div>
-                <h4>Tầng 1: Biểu Bì Bề Mặt (0 – 15 giây)</h4>
-                <p>HA Đa Phân Tử · Khóa ẩm tức thì & làm mịn bề mặt</p>
+          <!-- 3D Serum Stage -->
+          <div class="serum-3d-wrap" id="lumiere3dStage">
+            <div class="serum-3d-head">
+              <span class="serum-3d-badge">WebGL 3D · Glass Refraction</span>
+              <span id="serumLayerLabel" style="font-size:12px; color:#D7D2C8;">Tầng 01 · HA Đa Phân Tử</span>
+            </div>
+            <div class="serum-3d-box">
+              <canvas id="lumiere3dCanvas" aria-label="Chai serum thủy tinh 3D LUMIÈRE CELL"></canvas>
+              <div class="serum-3d-fallback" id="serum3dFallback">
+                <strong style="color:#E8C782;">Chế độ xem nhẹ đang bật</strong>
+                <span>Khám phá bảng 3 tầng hoạt chất ở bên cạnh.</span>
               </div>
-              <span class="l-num">01</span>
-            </button>
-            <button type="button" class="layer-btn" data-layer="1">
-              <div>
-                <h4>Tầng 2: Màng Đáy Sắc Tố (6 giờ)</h4>
-                <p>5% Niacinamide + 3% Tranexamic · Chặn melanin</p>
+              <span class="serum-3d-hint">⇄ Kéo để xoay 360° · Bấm thử nhỏ 3 giọt</span>
+            </div>
+            <div class="serum-3d-bar">
+              <div class="serum-3d-actions">
+                <button type="button" class="s3d-btn" id="btnDropper">Thử Nhỏ 3 Giọt Tinh Chất</button>
+                <button type="button" class="s3d-btn" id="btnResetSerum">Đặt Lại Góc Nhìn</button>
               </div>
-              <span class="l-num">02</span>
-            </button>
-            <button type="button" class="layer-btn" data-layer="2">
-              <div>
-                <h4>Tầng 3: Trung Bì Tái Tạo (24 giờ)</h4>
-                <p>5X Peptide Tế Bào Gốc · Tăng sinh Collagen tự thân</p>
-              </div>
-              <span class="l-num">03</span>
-            </button>
+              <span style="font-size:11.5px; color:#D7D2C8;">28 phân tử hoạt chất 3D</span>
+            </div>
           </div>
 
-          <div class="layer-stage">
-            <div class="skin-svg-box">
-              <svg class="skin-svg" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 tầng biểu bì da">
-                <g class="skin-band" id="band0" opacity="1">
-                  <rect x="10" y="10" width="400" height="44" rx="10" fill="#E8C782" fill-opacity="0.35" stroke="#C29B52" stroke-width="1.5"/>
-                  <text x="26" y="37" fill="#192B24" font-size="13" font-weight="700" font-family="Be Vietnam Pro, sans-serif">TẦNG 1 · BIỂU BÌ: HA ĐA PHÂN TỬ KHÓA ẨM</text>
-                </g>
-                <g class="skin-band" id="band1" opacity="0.4">
-                  <rect x="10" y="64" width="400" height="44" rx="10" fill="#C29B52" fill-opacity="0.28" stroke="#9B7732" stroke-width="1.5"/>
-                  <text x="26" y="91" fill="#192B24" font-size="13" font-weight="700" font-family="Be Vietnam Pro, sans-serif">TẦNG 2 · MÀNG ĐÁY: NIACINAMIDE + TRANEXAMIC</text>
-                </g>
-                <g class="skin-band" id="band2" opacity="0.4">
-                  <rect x="10" y="118" width="400" height="44" rx="10" fill="#192B24" fill-opacity="0.16" stroke="#192B24" stroke-width="1.5"/>
-                  <text x="26" y="145" fill="#192B24" font-size="13" font-weight="700" font-family="Be Vietnam Pro, sans-serif">TẦNG 3 · TRUNG BÌ: 5X PEPTIDE TÁI SINH</text>
-                </g>
-              </svg>
+          <!-- 3-Layer Epidermis Controls -->
+          <div class="layer-stack">
+            <div class="layer-buttons" id="layerBtns">
+              <button type="button" class="layer-btn active" data-layer="0">
+                <div>
+                  <h4>Tầng 1: Biểu Bì Bề Mặt (0 – 15 giây)</h4>
+                  <p>HA Đa Phân Tử · Khóa ẩm tức thì & làm mịn bề mặt</p>
+                </div>
+                <span class="l-num">01</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="1">
+                <div>
+                  <h4>Tầng 2: Màng Đáy Sắc Tố (6 giờ)</h4>
+                  <p>5% Niacinamide + 3% Tranexamic · Chặn melanin</p>
+                </div>
+                <span class="l-num">02</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="2">
+                <div>
+                  <h4>Tầng 3: Trung Bì Tái Tạo (24 giờ)</h4>
+                  <p>5X Peptide Tế Bào Gốc · Tăng sinh Collagen tự thân</p>
+                </div>
+                <span class="l-num">03</span>
+              </button>
             </div>
-            <h3 id="layerTitle" style="font-size:28px; color:var(--forest); margin-bottom:8px;">Tầng 1: Cấp Ẩm Đa Phân Tử Trong 15 Giây</h3>
-            <p id="layerDesc" style="font-size:14px; color:var(--ink-muted);">Phân tử Hyaluronic Acid kích thước siêu vi len lỏi vào từng kẽ tế bào sừng, làm dịu ngay cảm giác khô căng và tạo màng ẩm căng bóng tức thì.</p>
-            <div class="layer-metrics">
-              <div class="l-kpi"><strong id="lk1">15 giây</strong><span>Thẩm thấu sạch</span></div>
-              <div class="l-kpi"><strong id="lk2">+180%</strong><span>Độ ẩm bề mặt</span></div>
-              <div class="l-kpi"><strong id="lk3">0%</strong><span>Nhờn rít bít tắc</span></div>
+
+            <div class="layer-stage">
+              <div class="skin-svg-box">
+                <svg class="skin-svg" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 tầng biểu bì da">
+                  <g class="skin-band" id="band0" opacity="1">
+                    <rect x="10" y="10" width="400" height="44" rx="10" fill="#E8C782" fill-opacity="0.35" stroke="#C29B52" stroke-width="1.5"/>
+                    <text x="26" y="37" fill="#192B24" font-size="13" font-weight="700" font-family="Be Vietnam Pro, sans-serif">TẦNG 1 · BIỂU BÌ: HA ĐA PHÂN TỬ KHÓA ẨM</text>
+                  </g>
+                  <g class="skin-band" id="band1" opacity="0.4">
+                    <rect x="10" y="64" width="400" height="44" rx="10" fill="#C29B52" fill-opacity="0.28" stroke="#9B7732" stroke-width="1.5"/>
+                    <text x="26" y="91" fill="#192B24" font-size="13" font-weight="700" font-family="Be Vietnam Pro, sans-serif">TẦNG 2 · MÀNG ĐÁY: NIACINAMIDE + TRANEXAMIC</text>
+                  </g>
+                  <g class="skin-band" id="band2" opacity="0.4">
+                    <rect x="10" y="118" width="400" height="44" rx="10" fill="#192B24" fill-opacity="0.16" stroke="#192B24" stroke-width="1.5"/>
+                    <text x="26" y="145" fill="#192B24" font-size="13" font-weight="700" font-family="Be Vietnam Pro, sans-serif">TẦNG 3 · TRUNG BÌ: 5X PEPTIDE TÁI SINH</text>
+                  </g>
+                </svg>
+              </div>
+              <h3 id="layerTitle" style="font-size:24px; color:var(--forest); margin-bottom:6px;">Tầng 1: Cấp Ẩm Đa Phân Tử Trong 15 Giây</h3>
+              <p id="layerDesc" style="font-size:13.5px; color:var(--ink-muted);">Phân tử Hyaluronic Acid kích thước siêu vi len lỏi vào từng kẽ tế bào sừng, làm dịu ngay cảm giác khô căng và tạo màng ẩm căng bóng tức thì.</p>
+              <div class="layer-metrics">
+                <div class="l-kpi"><strong id="lk1">15 giây</strong><span>Thẩm thấu sạch</span></div>
+                <div class="l-kpi"><strong id="lk2">+180%</strong><span>Độ ẩm bề mặt</span></div>
+                <div class="l-kpi"><strong id="lk3">0%</strong><span>Nhờn rít bít tắc</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1543,6 +1680,7 @@
         document.getElementById('lk1').textContent = info.kpis[0];
         document.getElementById('lk2').textContent = info.kpis[1];
         document.getElementById('lk3').textContent = info.kpis[2];
+        if (window.lumiere3D) window.lumiere3D.setLayer(idx);
       });
     });
 
@@ -1630,6 +1768,362 @@
       comboInput.value = combo;
     });
     document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  </script>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+
+    const stageWrap = document.getElementById('lumiere3dStage');
+    const canvas = document.getElementById('lumiere3dCanvas');
+    const fallbackEl = document.getElementById('serum3dFallback');
+    const btnDropper = document.getElementById('btnDropper');
+    const btnReset = document.getElementById('btnResetSerum');
+    const layerLabelEl = document.getElementById('serumLayerLabel');
+
+    function showFallback() {
+      canvas.style.display = 'none';
+      fallbackEl.classList.add('show');
+    }
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      camera.position.set(0, 0.85, 5.8);
+      camera.lookAt(0, 0.05, 0);
+
+      // Studio Environment Reflections
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x13241d);
+      const p1 = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), new THREE.MeshBasicMaterial({ color: 0xfff3db, side: THREE.DoubleSide }));
+      p1.position.set(4, 4, 4);
+      p1.lookAt(0, 0, 0);
+      envScene.add(p1);
+      const p2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), new THREE.MeshBasicMaterial({ color: 0xdcb464, side: THREE.DoubleSide }));
+      p2.position.set(-5, 1, -2);
+      p2.lookAt(0, 0, 0);
+      envScene.add(p2);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+
+      scene.add(new THREE.AmbientLight(0xfff5e4, 0.65));
+      const keyLight = new THREE.DirectionalLight(0xfff7e8, 2.3);
+      keyLight.position.set(3.6, 5.2, 4.4);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xe8c782, 5.2, 14);
+      rimLight.position.set(-3.2, 1.8, -2.5);
+      scene.add(rimLight);
+
+      const coreGlowLight = new THREE.PointLight(0xd99e3a, 3.0, 8);
+      coreGlowLight.position.set(0, -0.35, 0.4);
+      scene.add(coreGlowLight);
+
+      // Materials
+      const champagneGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xdcb96d,
+        metalness: 0.94,
+        roughness: 0.16
+      });
+      const frostedAmberGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc98a38,
+        roughness: 0.16,
+        metalness: 0.04,
+        transmission: 0.68,
+        transparent: true,
+        opacity: 0.92,
+        ior: 1.5,
+        thickness: 0.9,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08
+      });
+      const liquidCoreMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf4c867,
+        emissive: 0x704810,
+        emissiveIntensity: 0.45,
+        roughness: 0.22,
+        transparent: true,
+        opacity: 0.88
+      });
+      const rubberBulbMat = new THREE.MeshStandardMaterial({
+        color: 0xf4ece0,
+        roughness: 0.65,
+        metalness: 0.04
+      });
+      const pipetteGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xfff8ec,
+        roughness: 0.1,
+        transmission: 0.78,
+        transparent: true,
+        opacity: 0.72,
+        ior: 1.48
+      });
+
+      // === SERUM BOTTLE GROUP ===
+      const bottleGroup = new THREE.Group();
+      scene.add(bottleGroup);
+
+      // Glass Body
+      const bodyGeo = new THREE.CylinderGeometry(0.72, 0.74, 1.85, 56);
+      const bodyMesh = new THREE.Mesh(bodyGeo, frostedAmberGlassMat);
+      bodyMesh.position.y = -0.35;
+      bottleGroup.add(bodyMesh);
+
+      // Rounded Shoulder
+      const shoulderGeo = new THREE.SphereGeometry(0.72, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2);
+      const shoulderMesh = new THREE.Mesh(shoulderGeo, frostedAmberGlassMat);
+      shoulderMesh.scale.set(1, 0.52, 1);
+      shoulderMesh.position.y = 0.56;
+      bottleGroup.add(shoulderMesh);
+
+      // Golden Serum Core Inside
+      const coreMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.58, 1.48, 48), liquidCoreMat);
+      coreMesh.position.y = -0.44;
+      bottleGroup.add(coreMesh);
+
+      // Heavy Glass Base
+      const baseGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.68, 0.2, 56), frostedAmberGlassMat);
+      baseGlass.position.y = -1.36;
+      bottleGroup.add(baseGlass);
+
+      // Champagne Gold Label Band
+      const labelBand = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.735, 0.742, 0.62, 56, 1, true),
+        champagneGoldMat
+      );
+      labelBand.position.y = -0.42;
+      bottleGroup.add(labelBand);
+
+      // Bottle Neck Ring
+      const neckCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.24, 48), champagneGoldMat);
+      neckCollar.position.y = 0.92;
+      bottleGroup.add(neckCollar);
+
+      // === DROPPER ASSEMBLY (LIFTS ON CLICK) ===
+      const dropperGroup = new THREE.Group();
+      dropperGroup.position.y = 1.08;
+      bottleGroup.add(dropperGroup);
+
+      const capCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.36, 48), champagneGoldMat);
+      capCollar.position.y = 0.08;
+      dropperGroup.add(capCollar);
+
+      const bulbMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.58, 40), rubberBulbMat);
+      bulbMesh.position.y = 0.48;
+      dropperGroup.add(bulbMesh);
+
+      const bulbDome = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 20), rubberBulbMat);
+      bulbDome.position.y = 0.76;
+      dropperGroup.add(bulbDome);
+
+      const pipetteTube = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 1.45, 24), pipetteGlassMat);
+      pipetteTube.position.y = -0.78;
+      dropperGroup.add(pipetteTube);
+
+      // === 3 FALLING SERUM DROPS + RIPPLE RING ===
+      const dropMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf9d578,
+        emissive: 0xa67118,
+        emissiveIntensity: 0.65,
+        roughness: 0.12,
+        clearcoat: 1.0
+      });
+      const drops = [0, 1, 2].map(() => {
+        const d = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 20), dropMat);
+        d.scale.set(0.85, 1.35, 0.85);
+        d.visible = false;
+        bottleGroup.add(d);
+        return { mesh: d, progress: 0, active: false, delay: 0 };
+      });
+
+      const rippleMat = new THREE.MeshBasicMaterial({
+        color: 0xe8c782,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide
+      });
+      const rippleDisc = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.44, 48), rippleMat);
+      rippleDisc.rotation.x = -Math.PI / 2;
+      rippleDisc.position.y = -1.56;
+      bottleGroup.add(rippleDisc);
+
+      // === 28 ORBITING ACTIVE MOLECULES ===
+      const molCount = 28;
+      const molPos = new Float32Array(molCount * 3);
+      for (let i = 0; i < molCount; i++) {
+        const ang = (i / molCount) * Math.PI * 2;
+        const rad = 1.25 + (i % 4) * 0.25;
+        molPos[i * 3] = Math.cos(ang) * rad;
+        molPos[i * 3 + 1] = ((i % 7) - 3) * 0.42;
+        molPos[i * 3 + 2] = Math.sin(ang) * rad;
+      }
+      const molGeo = new THREE.BufferGeometry();
+      molGeo.setAttribute('position', new THREE.BufferAttribute(molPos, 3));
+      const molMat = new THREE.PointsMaterial({
+        color: 0xe8c782,
+        size: 0.08,
+        transparent: true,
+        opacity: 0.85
+      });
+      const molPoints = new THREE.Points(molGeo, molMat);
+      scene.add(molPoints);
+
+      // === STATE & INTERACTION ===
+      const layerThemes = [
+        { label: 'Tầng 01 · HA Đa Phân Tử', color: 0xe8c782, speed: 0.28 },
+        { label: 'Tầng 02 · Niacinamide + Tranexamic', color: 0xd9963a, speed: 0.48 },
+        { label: 'Tầng 03 · 5X Peptide Tái Sinh', color: 0x3b8f68, speed: 0.65 }
+      ];
+      let targetRimColor = new THREE.Color(layerThemes[0].color);
+      let molSpeed = layerThemes[0].speed;
+      let dropperLifted = false;
+      let ripplePhase = 0;
+      let rotY = 0.35;
+      let rotX = 0.08;
+      let velY = 0;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function triggerDrops() {
+        dropperLifted = !dropperLifted;
+        btnDropper.classList.toggle('active', dropperLifted);
+        btnDropper.textContent = dropperLifted ? 'Đóng Nắp Ống Nhỏ Giọt' : 'Thử Nhỏ 3 Giọt Tinh Chất';
+        if (dropperLifted) {
+          drops.forEach((d, idx) => {
+            d.active = true;
+            d.progress = -idx * 0.32;
+            d.mesh.visible = false;
+          });
+        }
+      }
+
+      btnDropper.addEventListener('click', triggerDrops);
+      btnReset.addEventListener('click', () => {
+        rotY = 0.35;
+        rotX = 0.08;
+        velY = 0;
+      });
+
+      window.lumiere3D = {
+        setLayer(idx) {
+          const theme = layerThemes[idx] || layerThemes[0];
+          layerLabelEl.textContent = theme.label;
+          targetRimColor.set(theme.color);
+          molSpeed = theme.speed;
+        }
+      };
+
+      canvas.addEventListener('pointerdown', e => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velY = 0;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        rotY += dx * 0.011;
+        rotX = Math.max(-0.4, Math.min(0.65, rotX + dy * 0.007));
+        velY = dx * 0.004;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      function handleResize() {
+        const box = canvas.parentElement;
+        if (!box) return;
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        if (w > 0 && h > 0) {
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+      }
+      handleResize();
+      window.addEventListener('resize', handleResize);
+
+      let isVisible = true;
+      const obs3d = new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      obs3d.observe(stageWrap);
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isVisible) return;
+
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+
+        if (!isDragging) {
+          if (!reduceMotion) rotY += 0.004;
+          rotY += velY;
+          velY *= 0.92;
+        }
+
+        rimLight.color.lerp(targetRimColor, 0.08);
+        molMat.color.lerp(targetRimColor, 0.08);
+
+        bottleGroup.rotation.y = rotY;
+        bottleGroup.rotation.x = rotX;
+        bottleGroup.position.y = reduceMotion ? 0 : Math.sin(t * 1.4) * 0.05;
+
+        // Smooth dropper lift
+        const targetDropY = dropperLifted ? 1.88 : 1.08;
+        dropperGroup.position.y += (targetDropY - dropperGroup.position.y) * 0.1;
+
+        // Animate 3 serum drops falling from pipette tip
+        drops.forEach(d => {
+          if (!d.active) return;
+          d.progress += dt * 1.15;
+          if (d.progress >= 0 && d.progress <= 1) {
+            d.mesh.visible = true;
+            const startY = dropperGroup.position.y - 1.48;
+            const endY = -1.55;
+            d.mesh.position.set(0, startY + (endY - startY) * (d.progress * d.progress), 0);
+          } else if (d.progress > 1) {
+            d.mesh.visible = false;
+            ripplePhase = 1.0;
+            if (dropperLifted) {
+              d.progress = -0.25;
+            } else {
+              d.active = false;
+            }
+          }
+        });
+
+        if (ripplePhase > 0.01) {
+          rippleDisc.scale.setScalar(1 + (1 - ripplePhase) * 2.1);
+          rippleMat.opacity = ripplePhase * 0.7;
+          ripplePhase *= 0.93;
+        } else {
+          rippleMat.opacity = 0;
+        }
+
+        if (!reduceMotion) {
+          molPoints.rotation.y += dt * molSpeed;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    } catch (err) {
+      console.warn('3D Serum fallback active:', err);
+      showFallback();
+    }
   </script>
 </body>
 </html>
