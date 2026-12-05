@@ -3,357 +3,647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELOURA PARIS — Cushion Tinh Chất Vàng & Son Lì Nhung Cao Cấp</title>
-  <meta name="description" content="Bộ đôi trang điểm VELOURA PARIS: Cushion che phủ mịn lì 16H không xuống tông & Son lì nhung dưỡng môi không khô vân." />
+  <title>VELOURA PARIS — Cushion Tinh Chất Vàng & Son Lì Nhung Haute-Couture</title>
+  <meta name="description" content="Bộ đôi trang điểm cao cấp VELOURA PARIS: Cushion che phủ mịn lì 16H không xuống tông & Son lì nhung Velvet Blur dưỡng môi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FCF8F5;
-      --bg-soft: #F5EBE6;
-      --card: #FFFFFF;
-      --ink: #231518;
-      --ink-muted: #695458;
-      --rosewood: #8C2434;
-      --rosewood-dark: #6D1825;
-      --rosegold: #C7926A;
-      --border: #EADAD2;
-      --radius: 18px;
-      --shadow: 0 20px 50px rgba(35, 21, 24, 0.09);
+      --bg: #0D0A0B;
+      --surface: #171113;
+      --surface-2: #21171A;
+      --ink: #F7F0EA;
+      --ink-muted: #B8A9A2;
+      --crimson: #B8253B;
+      --crimson-deep: #861728;
+      --champagne: #E2C199;
+      --champagne-dark: #BA9366;
+      --border: rgba(226, 193, 153, 0.18);
+      --border-strong: rgba(226, 193, 153, 0.38);
+      --radius: 20px;
+      --shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      padding-bottom: 76px;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
     }
+
     h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      line-height: 1.12;
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
     }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Ambient Spotlight */
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(560px circle at var(--mx, 75%) var(--my, 20%), rgba(184, 37, 59, 0.16), transparent 65%);
+      transition: background 0.12s linear;
+    }
 
     .promo-strip {
-      background: var(--ink);
-      color: #F8EDE8;
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(90deg, #1E1013, #3B121B, #1E1013);
+      color: var(--ink);
       text-align: center;
-      font-size: 13px;
-      padding: 10px 16px;
-      letter-spacing: 0.03em;
+      font-size: 12.5px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.04em;
     }
-    .promo-strip strong { color: #E8B894; }
+    .promo-strip strong { color: var(--champagne); }
 
     .header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(252, 248, 245, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 60;
+      background: rgba(13, 10, 11, 0.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 14px;
+      height: 68px;
+      gap: 10px;
     }
-    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 25px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      white-space: nowrap;
     }
-    .logo span { color: var(--rosewood); }
+    .logo span { color: var(--crimson); }
     .back-link {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-muted);
       border: 1px solid var(--border);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.25s;
     }
-    .back-link:hover { border-color: var(--rosewood); color: var(--rosewood); }
+    .back-link:hover { border-color: var(--champagne); color: var(--champagne); }
 
-    .nav { display: none; gap: 26px; font-size: 14px; font-weight: 500; color: var(--ink-muted); }
-    .nav a:hover { color: var(--rosewood); }
+    .nav { display: none; gap: 26px; font-size: 13.5px; color: var(--ink-muted); }
+    .nav a:hover { color: var(--champagne); }
 
+    .header-actions { display: flex; align-items: center; gap: 8px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--rosewood), var(--rosewood-dark));
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #FFF;
-      box-shadow: 0 12px 26px rgba(140, 36, 52, 0.28);
+      box-shadow: 0 12px 30px rgba(184, 37, 59, 0.36);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(140, 36, 52, 0.36); }
+    .btn-crimson:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(184, 37, 59, 0.5); }
+    .btn-satin {
+      background: linear-gradient(135deg, #EDD2AE, #C39A6B);
+      color: #160F11;
+      box-shadow: 0 12px 28px rgba(226, 193, 153, 0.24);
+    }
+    .btn-satin:hover { transform: translateY(-2px); }
     .btn-outline {
       background: transparent;
-      border: 1.5px solid var(--ink);
-      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      color: var(--champagne);
     }
-    .btn-outline:hover { background: var(--ink); color: #FFF; }
+    .btn-outline:hover { background: rgba(226, 193, 153, 0.12); }
+
+    .header-cta { display: none; }
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      cursor: pointer;
+    }
+    .menu-toggle span { width: 17px; height: 1.6px; background: var(--champagne); }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 95;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .drawer-links { display: grid; gap: 6px; }
+    .drawer-links a { padding: 12px 14px; border-radius: 12px; color: var(--ink); font-weight: 500; }
+    .drawer-links a:hover { background: var(--surface-2); color: var(--champagne); }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
 
     /* Hero */
     .hero {
-      padding: 46px 0 68px;
-      background: radial-gradient(circle at 18% 20%, #F5E1D8 0%, rgba(252,248,245,0) 52%);
+      position: relative;
+      z-index: 2;
+      padding: 40px 0 64px;
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 36px;
       align-items: center;
     }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
+    .couture-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--rosewood);
-      background: #F7E4E7;
+      color: var(--champagne);
+      border: 1px solid var(--border-strong);
+      background: rgba(226, 193, 153, 0.08);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: clamp(38px, 5vw, 60px);
+      font-size: clamp(36px, 5.4vw, 64px);
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .hero h1 em { color: var(--rosewood); font-style: italic; }
+    .hero h1 em { color: var(--champagne); font-style: italic; font-weight: 500; }
     .hero-desc {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--ink-muted);
-      margin-bottom: 24px;
       max-width: 530px;
+      margin-bottom: 24px;
     }
-    .feature-strip {
+    .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 26px;
     }
-    .f-box {
-      background: #FFF;
+    .hm-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 12px;
+      padding: 13px 10px;
       text-align: center;
     }
-    .f-box strong { display: block; font-size: 18px; color: var(--rosewood); }
-    .f-box span { font-size: 12px; color: var(--ink-muted); }
+    .hm-card strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--champagne);
+      line-height: 1.1;
+    }
+    .hm-card span { font-size: 11.5px; color: var(--ink-muted); }
 
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .hero-visual {
+    /* Editorial Dual Visual + 3D Hover Tilt */
+    .editorial-stage {
       display: grid;
-      grid-template-columns: 1fr 0.72fr;
-      gap: 16px;
+      grid-template-columns: 1fr 0.74fr;
+      gap: 14px;
       align-items: end;
     }
-    .v-card {
+    .ed-card {
       border-radius: 22px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       box-shadow: var(--shadow);
-      background: #EFE4DE;
+      background: var(--surface-2);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease);
     }
-    .v-card.tall { aspect-ratio: 3 / 4; }
-    .v-card.side { aspect-ratio: 3 / 4; }
-    .v-card img { width: 100%; height: 100%; object-fit: cover; }
+    .ed-card.tall { aspect-ratio: 3 / 4; }
+    .ed-card.side { aspect-ratio: 3 / 4; transform: translateY(-16px); }
+    .ed-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+    .ed-card:hover img { transform: scale(1.05); }
+    .ed-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(13, 10, 11, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--champagne);
+      text-align: center;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
 
-    section { padding: 72px 0; }
-    .section-soft { background: var(--bg-soft); }
-    .section-head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
-    .section-head h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 10px; }
-    .section-head p { color: var(--ink-muted); font-size: 15.5px; }
+    /* Marquee */
+    .marquee {
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: satinScroll 26s linear infinite;
+    }
+    .marquee-item {
+      padding: 0 24px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+    @keyframes satinScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
 
-    /* Interactive Shade Selector */
-    .shade-grid {
+    section { position: relative; z-index: 2; padding: 68px 0; }
+    .section-surface { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 10px;
+    }
+    .section-head h2 { font-size: clamp(30px, 4.2vw, 48px); margin-bottom: 10px; }
+    .section-head p { font-size: 15px; color: var(--ink-muted); }
+
+    /* Virtual Shade & Lip Studio */
+    .studio-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 24px;
     }
-    .shade-panel {
-      background: #FFF;
+    .studio-card {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
+      border-radius: 24px;
+      padding: 26px 20px;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
-    .shade-panel h3 { font-size: 28px; margin-bottom: 8px; }
-    .shade-panel .sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+    .studio-aura {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      top: -90px;
+      right: -70px;
+      filter: blur(65px);
+      opacity: 0.35;
+      pointer-events: none;
+      transition: background 0.45s var(--ease);
+    }
+    .studio-card h3 { font-size: 28px; color: var(--champagne); margin-bottom: 6px; }
+    .studio-sub { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 18px; }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
     }
     .swatch-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--bg);
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: rgba(13, 10, 11, 0.55);
+      color: var(--ink);
       cursor: pointer;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
+      text-align: left;
+      transition: all 0.25s var(--ease);
     }
     .swatch-btn.active {
-      border-color: var(--rosewood);
-      background: #FFF6F7;
+      border-color: var(--champagne);
+      background: rgba(226, 193, 153, 0.12);
+      transform: translateX(4px);
     }
-    .dot {
-      width: 24px;
-      height: 24px;
+    .swatch-dot {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 2px solid #FFF;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.65);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
-    .shade-preview {
-      background: var(--bg-soft);
-      border-radius: 14px;
-      padding: 16px 18px;
+    .swatch-btn strong { display: block; font-size: 13.5px; }
+    .swatch-btn span { font-size: 11.5px; color: var(--ink-muted); }
+
+    .studio-preview {
+      background: rgba(13, 10, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       align-items: center;
       gap: 16px;
     }
-    .preview-circle {
-      width: 52px;
-      height: 52px;
+    .preview-visual {
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       flex-shrink: 0;
-      border: 3px solid #FFF;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      border: 2.5px solid var(--champagne);
+      box-shadow: 0 0 24px rgba(226, 193, 153, 0.25);
+      transition: background 0.35s var(--ease);
     }
-    .shade-preview strong { display: block; font-size: 15px; margin-bottom: 3px; }
-    .shade-preview p { font-size: 13px; color: var(--ink-muted); }
+    .lip-svg-box {
+      width: 62px;
+      height: 76px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .studio-preview strong { display: block; font-size: 14.5px; color: var(--champagne); margin-bottom: 3px; }
+    .studio-preview p { font-size: 12.5px; color: var(--ink-muted); }
 
-    /* Wear Test Bars */
-    .test-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    .test-card {
-      background: #FFF;
+    /* 16H Wear-Test Timeline Scrub */
+    .wear-panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
     }
-    .test-top {
+    .time-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .time-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 12px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s var(--ease);
+    }
+    .time-btn strong { display: block; font-size: 15px; color: var(--ink); }
+    .time-btn span { font-size: 11.5px; }
+    .time-btn.active {
+      border-color: var(--champagne);
+      background: linear-gradient(135deg, rgba(184, 37, 59, 0.28), rgba(226, 193, 153, 0.14));
+      color: var(--champagne);
+    }
+    .time-btn.active strong { color: var(--champagne); }
+
+    .wear-bars { display: grid; gap: 18px; }
+    .wb-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .wb-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 10px;
+      gap: 10px;
     }
-    .test-top h4 { font-size: 15.5px; }
-    .test-top span { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--rosewood); }
-    .bar {
+    .wb-top h4 { font-size: 15px; }
+    .wb-top span {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--champagne);
+    }
+    .wb-track {
       height: 8px;
-      background: var(--bg-soft);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
-    .bar-fill {
+    .wb-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--rosegold), var(--rosewood));
+      background: linear-gradient(90deg, var(--crimson), var(--champagne));
       border-radius: 999px;
+      transition: width 0.6s var(--ease);
     }
-    .test-card p { font-size: 13.5px; color: var(--ink-muted); }
+    .wb-row p { font-size: 13px; color: var(--ink-muted); }
 
-    /* Reviews */
+    /* Lookbook Bento & Reviews */
     .review-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
     .review-card {
-      background: #FFF;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .stars { color: var(--rosegold); margin-bottom: 10px; letter-spacing: 2px; }
-    .review-card p { font-size: 14px; color: var(--ink); margin-bottom: 14px; font-style: italic; }
-    .review-meta { font-size: 12.5px; color: var(--ink-muted); display: flex; justify-content: space-between; }
-    .review-meta strong { color: var(--ink); }
+    .stars { color: var(--champagne); letter-spacing: 2px; font-size: 14px; margin-bottom: 8px; }
+    .review-card p { font-size: 14px; font-style: italic; color: var(--ink); }
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .review-meta strong { color: var(--champagne); }
 
-    /* Order */
+    /* VIP Offer & Gift Unlock Bar */
     .order-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 26px;
       align-items: start;
     }
     .deal-card {
-      background: #FFF;
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
       margin-bottom: 14px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       position: relative;
-      transition: all 0.2s;
+      transition: all 0.25s var(--ease);
     }
     .deal-card.active {
-      border-color: var(--rosewood);
-      background: #FFF6F7;
-      box-shadow: 0 12px 26px rgba(140, 36, 52, 0.12);
+      border-color: var(--champagne);
+      background: linear-gradient(135deg, rgba(184, 37, 59, 0.2), rgba(226, 193, 153, 0.1));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
     .deal-tag {
       position: absolute;
       top: -11px;
-      left: 18px;
-      background: var(--rosewood);
+      left: 16px;
+      background: var(--crimson);
       color: #FFF;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-    .deal-price { text-align: right; white-space: nowrap; }
-    .deal-price strong { display: block; font-size: 20px; color: var(--rosewood); }
-    .deal-price span { font-size: 12.5px; color: #9C8B8E; text-decoration: line-through; }
+    .deal-info h4 { font-size: 15.5px; margin-bottom: 4px; color: var(--ink); }
+    .deal-info p { font-size: 12.5px; color: var(--ink-muted); }
+    .deal-price { text-align: right; flex-shrink: 0; }
+    .deal-price strong { display: block; font-size: 19px; color: var(--champagne); }
+    .deal-price span { font-size: 12px; color: var(--ink-muted); text-decoration: line-through; }
+
+    .gift-meter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .gift-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      text-align: center;
+    }
+    .g-step {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: var(--bg);
+      transition: all 0.25s;
+    }
+    .g-step.unlocked {
+      border-color: var(--champagne);
+      color: var(--champagne);
+      background: rgba(226, 193, 153, 0.12);
+      font-weight: 600;
+    }
 
     .form-box {
-      background: #FFF;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 26px 20px;
       box-shadow: var(--shadow);
     }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--champagne); margin-bottom: 5px; }
     .form-group input {
       width: 100%;
       padding: 12px 14px;
@@ -362,169 +652,254 @@
       font-family: inherit;
       font-size: 14px;
       background: var(--bg);
+      color: var(--ink);
     }
-    .form-group input:focus { outline: none; border-color: var(--rosewood); background: #FFF; }
+    .form-group input:focus { outline: none; border-color: var(--champagne); }
 
+    /* Sticky Mobile Bar */
     .sticky-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(252, 248, 245, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding: 12px 18px;
+      background: rgba(13, 10, 11, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 60;
+      gap: 12px;
+      z-index: 65;
     }
+    .sticky-bar strong { display: block; font-size: 17px; color: var(--champagne); line-height: 1.1; }
+    .sticky-bar span { font-size: 11.5px; color: var(--ink-muted); }
 
+    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(25, 14, 16, 0.62);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 110;
     }
     .modal.open { display: flex; }
     .modal-card {
-      background: #FFF;
-      border-radius: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
       max-width: 420px;
       width: 100%;
       padding: 32px 24px;
       text-align: center;
     }
-    .modal-card h3 { font-size: 28px; color: var(--rosewood); margin-bottom: 10px; }
+    .modal-card h3 { font-size: 30px; color: var(--champagne); margin-bottom: 10px; }
     .modal-card p { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
 
     footer {
-      background: var(--ink);
-      color: #C7B6B9;
+      background: #080607;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
       text-align: center;
-      padding: 38px 0;
+      padding: 38px 18px;
       font-size: 13px;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 720px) {
+      .container { padding: 0 24px; }
+      .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+      .time-tabs { grid-template-columns: repeat(4, 1fr); }
+      .wear-bars { grid-template-columns: repeat(3, 1fr); }
+      .review-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 960px) {
       body { padding-bottom: 0; }
       .nav { display: flex; }
-      .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
-      .shade-grid { grid-template-columns: 1fr 1fr; }
-      .order-grid { grid-template-columns: 1.05fr 0.95fr; }
+      .header-cta { display: inline-flex; }
+      .menu-toggle { display: none; }
       .sticky-bar { display: none; }
+      .hero { padding: 56px 0 76px; }
+      .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
+      .studio-grid { grid-template-columns: 1fr 1fr; }
+      .order-grid { grid-template-columns: 1.05fr 0.95fr; gap: 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="spotlight" id="spotlight"></div>
+
   <div class="promo-strip">
-    FLASH SALE ĐỘC QUYỀN: <strong>MUA CUSHION TẶNG LÕI REFILL + SON MINI</strong> · Giảm đến 38% hôm nay
+    HAUTE-COUTURE FLASH SALE: <strong>TẶNG LÕI REFILL + TÚI DA PARIS</strong> khi đặt Bộ Đôi Cushion & Son Lì Nhung hôm nay
   </div>
 
   <header class="header">
     <div class="container header-inner">
       <div class="brand-group">
         <a href="#top" class="logo">VELOURA<span>.</span></a>
-        <a href="../index.html" class="back-link">← Về Portfolio</a>
+        <a href="../index.html" class="back-link">← Portfolio</a>
       </div>
       <nav class="nav">
-        <a href="#chon-mau">Chọn Tông & Màu Son</a>
-        <a href="#kiem-chung">Độ Bám 16H</a>
-        <a href="#review">Cảm Nhận</a>
+        <a href="#studio">Chọn Tông & Màu Son</a>
+        <a href="#wear-test">Kiểm Chứng 16H</a>
+        <a href="#review">Lookbook & Review</a>
       </nav>
-      <a href="#dat-hang" class="btn btn-primary">Săn Combo Ngay</a>
+      <div class="header-actions">
+        <a href="#dat-hang" class="btn btn-crimson header-cta">Săn Combo Ngay</a>
+        <button type="button" class="menu-toggle" id="menuOpen" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="logo">VELOURA<span>.</span></span>
+      <button type="button" class="drawer-close" id="menuClose" aria-label="Đóng menu">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#studio" class="drawer-link">Virtual Shade & Lip Studio</a>
+      <a href="#wear-test" class="drawer-link">Kiểm chứng bền màu 16H</a>
+      <a href="#review" class="drawer-link">Cảm nhận Beauty Editor</a>
+      <a href="#dat-hang" class="drawer-link">Đặt mua ưu đãi 38%</a>
+      <a href="../index.html">← Quay lại Portfolio</a>
+    </nav>
+  </aside>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="tag">Bộ Sưu Tập Trang Điểm Cao Cấp Paris</span>
-          <h1>Nền Mỏng Nhẹ <em>Căng Bóng 16H</em> & Đôi Môi Nhung Quyến Rũ</h1>
-          <p class="hero-desc">
-            Cushion tinh chất Peptide che phủ hoàn hảo khuyết điểm chỉ với 1 lần dặm, kết hợp Son Lì Nhung Veloura khóa màu mịn mượt không khô vân môi.
+          <span class="couture-tag reveal">Haute-Couture Paris Collection</span>
+          <h1 class="reveal">Lớp Nền <em>Lụa Căng 16H</em> & Đôi Môi Nhung Quyến Rũ</h1>
+          <p class="hero-desc reveal">
+            Cushion tinh chất Peptide che phủ hoàn hảo khuyết điểm chỉ với 1 chạm, kết hợp Son Lì Nhung <strong>Veloura Velvet Blur</strong> chuẩn sắc đỏ haute-couture không làm khô vân môi.
           </p>
-          <div class="feature-strip">
-            <div class="f-box"><strong>16H</strong><span>Kiềm dầu bền màu</span></div>
-            <div class="f-box"><strong>SPF50+</strong><span>Chống nắng PA++++</span></div>
-            <div class="f-box"><strong>96%</strong><span>Che phủ mỏng nhẹ</span></div>
+          <div class="hero-metrics reveal">
+            <div class="hm-card"><strong>16H</strong><span>Khóa nền bền màu</span></div>
+            <div class="hm-card"><strong>SPF50+</strong><span>Chống nắng PA++++</span></div>
+            <div class="hm-card"><strong>62%</strong><span>Tinh chất dưỡng ẩm</span></div>
           </div>
-          <div class="hero-cta">
-            <a href="#dat-hang" class="btn btn-primary">Đặt Combo Chỉ 649.000đ</a>
-            <a href="#chon-mau" class="btn btn-outline">Thử Chọn Tông Màu</a>
+          <div class="hero-cta reveal">
+            <a href="#dat-hang" class="btn btn-crimson">Đặt Combo Chỉ 649.000đ</a>
+            <a href="#studio" class="btn btn-outline">Thử Màu Trực Tiếp</a>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="v-card tall">
-            <img src="../assets/images/makeup-hero.jpg" alt="Cushion và Son lì cao cấp VELOURA PARIS" onerror="this.src='../assets/images/makeup-model.jpg'" />
+        <div class="editorial-stage reveal">
+          <div class="ed-card tall">
+            <img src="../assets/images/makeup-hero.jpg" alt="Cushion và Son lì nhung VELOURA PARIS" />
+            <div class="ed-caption">Edition No.01 · Cushion & Velvet</div>
           </div>
-          <div class="v-card side">
-            <img src="../assets/images/makeup-model.jpg" alt="Hiệu ứng lớp nền Glass Skin và son nhung VELOURA" />
+          <div class="ed-card side">
+            <img src="../assets/images/makeup-model.jpg" alt="Người mẫu trang điểm Glass Skin và son VELOURA" />
+            <div class="ed-caption">Velvet Rosewood</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE SHADE SELECTOR -->
-    <section id="chon-mau" class="section-soft">
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">VELOURA PARIS ✦ Lớp nền mỏng nhẹ không xuống tông</span>
+        <span class="marquee-item">VELOURA PARIS ✦ Son lì nhung dầu hạt Jojoba</span>
+        <span class="marquee-item">VELOURA PARIS ✦ Tặng kèm lõi Refill & Túi da</span>
+        <span class="marquee-item">VELOURA PARIS ✦ Lớp nền mỏng nhẹ không xuống tông</span>
+        <span class="marquee-item">VELOURA PARIS ✦ Son lì nhung dầu hạt Jojoba</span>
+        <span class="marquee-item">VELOURA PARIS ✦ Tặng kèm lõi Refill & Túi da</span>
+      </div>
+    </div>
+
+    <!-- VIRTUAL SHADE & LIP STUDIO -->
+    <section id="studio" class="section-surface">
       <div class="container">
-        <div class="section-head">
-          <h2>Chọn Tông Cushion & Màu Son Phù Hợp Làn Da Bạn</h2>
-          <p>Bảng màu được nghiên cứu riêng cho sắc da phụ nữ Việt — tự động đồng bộ vào giỏ đặt hàng bên dưới.</p>
+        <div class="section-head reveal">
+          <span class="kicker">Virtual Shade & Lip Studio</span>
+          <h2>Phối Tông Cushion & Màu Son Chuẩn Sắc Da Á Đông</h2>
+          <p>Chọn tông màu yêu thích để xem mô phỏng trực tiếp — hệ thống tự động đồng bộ vào đơn hàng của bạn.</p>
         </div>
 
-        <div class="shade-grid">
-          <!-- Cushion shades -->
-          <div class="shade-panel">
+        <div class="studio-grid">
+          <!-- Cushion Studio -->
+          <div class="studio-card reveal">
+            <div class="studio-aura" id="cushionAura" style="background:#F3DFCE;"></div>
             <h3>1. Chọn Tông Cushion</h3>
-            <p class="sub">Chất phấn siêu mịn chứa 62% tinh chất dưỡng ẩm, không oxy hóa xuống tông.</p>
-            <div class="swatch-row" id="cushionSwatches">
-              <button type="button" class="swatch-btn active" data-name="Cushion #01 Ivory Glow" data-color="#F3DFCE" data-desc="Phù hợp da sáng hồng đến trung bình sáng — tạo hiệu ứng bắt sáng tự nhiên.">
-                <span class="dot" style="background:#F3DFCE;"></span> #01 Ivory Glow
+            <p class="studio-sub">Hạt phấn siêu mịn ngậm tinh chất chống oxy hóa, tiệp da thật không trắng bệch.</p>
+            <div class="swatch-grid" id="cushionSwatches">
+              <button type="button" class="swatch-btn active" data-name="Cushion #01 Ivory Glow" data-color="#F3DFCE" data-desc="Dành cho da sáng hồng — bắt sáng tự nhiên, rạng rỡ suốt 16 giờ.">
+                <span class="swatch-dot" style="background:#F3DFCE;"></span>
+                <div><strong>#01 Ivory Glow</strong><span>Da sáng đến trung bình sáng</span></div>
               </button>
-              <button type="button" class="swatch-btn" data-name="Cushion #02 Natural Silk" data-color="#E7C9AF" data-desc="Tông bán chạy nhất cho làn da trung bình Việt Nam — tiệp da thật không trắng bệch.">
-                <span class="dot" style="background:#E7C9AF;"></span> #02 Natural Silk
+              <button type="button" class="swatch-btn" data-name="Cushion #02 Natural Silk" data-color="#E7C9AF" data-desc="Tông bán chạy nhất cho da trung bình Việt Nam — che phủ mượt không lộ phấn.">
+                <span class="swatch-dot" style="background:#E7C9AF;"></span>
+                <div><strong>#02 Natural Silk</strong><span>Da trung bình tự nhiên</span></div>
               </button>
-              <button type="button" class="swatch-btn" data-name="Cushion #03 Warm Honey" data-color="#D6B18E" data-desc="Phù hợp da trung bình ngăm đến da bánh mật khỏe khoắn, sang trọng.">
-                <span class="dot" style="background:#D6B18E;"></span> #03 Warm Honey
+              <button type="button" class="swatch-btn" data-name="Cushion #03 Warm Honey" data-color="#D6B18E" data-desc="Tông ấm khỏe khoắn cho da ngăm sáng — nâng tông hài hòa sang trọng.">
+                <span class="swatch-dot" style="background:#D6B18E;"></span>
+                <div><strong>#03 Warm Honey</strong><span>Da trung bình ngăm</span></div>
               </button>
             </div>
-            <div class="shade-preview">
-              <div class="preview-circle" id="cushionColor" style="background:#F3DFCE;"></div>
+            <div class="studio-preview">
+              <div class="preview-visual" id="cushionPreview" style="background:#F3DFCE;"></div>
               <div>
                 <strong id="cushionTitle">Cushion #01 Ivory Glow</strong>
-                <p id="cushionDesc">Phù hợp da sáng hồng đến trung bình sáng — tạo hiệu ứng bắt sáng tự nhiên.</p>
+                <p id="cushionDesc">Dành cho da sáng hồng — bắt sáng tự nhiên, rạng rỡ suốt 16 giờ.</p>
               </div>
             </div>
           </div>
 
-          <!-- Lipstick shades -->
-          <div class="shade-panel">
+          <!-- Lipstick Studio with Dynamic SVG Lipstick -->
+          <div class="studio-card reveal">
+            <div class="studio-aura" id="lipAura" style="background:#9A2D3C;"></div>
             <h3>2. Chọn Màu Son Lì Nhung</h3>
-            <p class="sub">Kết cấu Velvet Blur lướt nhẹ như nhung, bổ sung dầu hạt Jojoba dưỡng mềm môi.</p>
-            <div class="swatch-row" id="lipSwatches">
-              <button type="button" class="swatch-btn active" data-name="Son #01 Velvet Rosewood" data-color="#9A2D3C" data-desc="Đỏ hồng gỗ sang chảnh, tôn da trắng răng — dùng hằng ngày hay đi tiệc đều nổi bật.">
-                <span class="dot" style="background:#9A2D3C;"></span> #01 Velvet Rosewood
+            <p class="studio-sub">Sắc tố nhung mịn kết hợp Jojoba & Bơ Hạt Mỡ giúp môi căng đầy không lộ rãnh.</p>
+            <div class="swatch-grid" id="lipSwatches">
+              <button type="button" class="swatch-btn active" data-name="Son #01 Velvet Rosewood" data-color="#9A2D3C" data-desc="Đỏ hồng gỗ quyền lực, tôn da trắng răng — biểu tượng quyến rũ Paris.">
+                <span class="swatch-dot" style="background:#9A2D3C;"></span>
+                <div><strong>#01 Velvet Rosewood</strong><span>Đỏ hồng gỗ sang chảnh</span></div>
               </button>
-              <button type="button" class="swatch-btn" data-name="Son #02 Terracotta Silk" data-color="#B04632" data-desc="Đỏ gạch ánh cam thời thượng, cực kỳ nịnh mọi tông da kể cả mặt mộc.">
-                <span class="dot" style="background:#B04632;"></span> #02 Terracotta Silk
+              <button type="button" class="swatch-btn" data-name="Son #02 Terracotta Silk" data-color="#B04632" data-desc="Đỏ gạch ánh cam thời thượng, cực kỳ nịnh mọi sắc da kể cả mặt mộc.">
+                <span class="swatch-dot" style="background:#B04632;"></span>
+                <div><strong>#02 Terracotta Silk</strong><span>Đỏ gạch thời thượng</span></div>
               </button>
-              <button type="button" class="swatch-btn" data-name="Son #03 Rose Nude" data-color="#BC6C72" data-desc="Hồng đất dịu dàng thanh lịch chuẩn phong cách trang điểm công sở cao cấp.">
-                <span class="dot" style="background:#BC6C72;"></span> #03 Rose Nude
+              <button type="button" class="swatch-btn" data-name="Son #03 Rose Nude" data-color="#BC6C72" data-desc="Hồng đất dịu dàng thanh lịch — chuẩn phong cách công sở cao cấp.">
+                <span class="swatch-dot" style="background:#BC6C72;"></span>
+                <div><strong>#03 Rose Nude</strong><span>Hồng đất thanh lịch</span></div>
+              </button>
+              <button type="button" class="swatch-btn" data-name="Son #04 Crimson Noir" data-color="#751624" data-desc="Đỏ rượu vang trầm quyến rũ cho những buổi tiệc tối sang trọng.">
+                <span class="swatch-dot" style="background:#751624;"></span>
+                <div><strong>#04 Crimson Noir</strong><span>Đỏ rượu vang tiệc tối</span></div>
               </button>
             </div>
-            <div class="shade-preview">
-              <div class="preview-circle" id="lipColor" style="background:#9A2D3C;"></div>
+            <div class="studio-preview">
+              <div class="lip-svg-box">
+                <svg width="48" height="70" viewBox="0 0 48 70" xmlns="http://www.w3.org/2000/svg" aria-label="Minh họa thỏi son">
+                  <path id="lipBullet" d="M16 26 L16 10 C16 5 32 2 32 10 L32 26 Z" fill="#9A2D3C"/>
+                  <rect x="13" y="26" width="22" height="14" rx="2" fill="#E2C199"/>
+                  <rect x="11" y="40" width="26" height="28" rx="4" fill="#2A1F22" stroke="#E2C199" stroke-width="1.2"/>
+                </svg>
+              </div>
               <div>
                 <strong id="lipTitle">Son #01 Velvet Rosewood</strong>
-                <p id="lipDesc">Đỏ hồng gỗ sang chảnh, tôn da trắng răng — dùng hằng ngày hay đi tiệc đều nổi bật.</p>
+                <p id="lipDesc">Đỏ hồng gỗ quyền lực, tôn da trắng răng — biểu tượng quyến rũ Paris.</p>
               </div>
             </div>
           </div>
@@ -532,56 +907,75 @@
       </div>
     </section>
 
-    <!-- WEAR TEST -->
-    <section id="kiem-chung">
+    <!-- 16H WEAR-TEST TIMELINE SCRUB -->
+    <section id="wear-test">
       <div class="container">
-        <div class="section-head">
-          <h2>Kiểm Chứng Thực Tế Dưới Khí Hậu Nóng Ẩm Việt Nam</h2>
-          <p>Lớp nền bền đẹp suốt ngày dài làm việc mà không cần dặm lại nhiều lần.</p>
+        <div class="section-head reveal">
+          <span class="kicker">Wear-Test Thực Tế</span>
+          <h2>Kiểm Chứng Độ Bền Nền 16 Giờ Trong Khí Hậu Nóng Ẩm</h2>
+          <p>Chạm vào từng mốc thời gian trong ngày để kiểm tra hiệu suất bám nền và kiềm dầu thực tế.</p>
         </div>
-        <div class="test-grid">
-          <div class="test-card">
-            <div class="test-top"><h4>Độ che phủ khuyết điểm</h4><span>96%</span></div>
-            <div class="bar"><div class="bar-fill" style="width:96%"></div></div>
-            <p>Che mờ quầng thâm, vết thâm mụn và lỗ chân lông ngay lớp dặm đầu tiên.</p>
+
+        <div class="wear-panel reveal">
+          <div class="time-tabs" id="timeTabs">
+            <button type="button" class="time-btn active" data-hour="8"><strong>08:00 Sáng</strong><span>Vừa trang điểm</span></button>
+            <button type="button" class="time-btn" data-hour="13"><strong>13:00 Trưa</strong><span>Sau 5 giờ</span></button>
+            <button type="button" class="time-btn" data-hour="18"><strong>18:00 Chiều</strong><span>Tan làm (10H)</span></button>
+            <button type="button" class="time-btn" data-hour="23"><strong>23:00 Tối</strong><span>Cuối ngày (16H)</span></button>
           </div>
-          <div class="test-card">
-            <div class="test-top"><h4>Kiềm dầu & Kháng nước</h4><span>94%</span></div>
-            <div class="bar"><div class="bar-fill" style="width:94%"></div></div>
-            <p>Công nghệ hạt phấn khóa dầu thông minh giữ nền ráo mịn đến 16 giờ.</p>
-          </div>
-          <div class="test-card">
-            <div class="test-top"><h4>Không xuống tông</h4><span>95%</span></div>
-            <div class="bar"><div class="bar-fill" style="width:95%"></div></div>
-            <p>Hạt màu bọc tinh chất chống oxy hóa giúp da tươi sáng từ sáng đến tối.</p>
+
+          <div class="wear-bars">
+            <div class="wb-row">
+              <div class="wb-top"><h4>Độ che phủ & mịn nền</h4><span id="wVal1">98%</span></div>
+              <div class="wb-track"><div class="wb-fill" id="wBar1" style="width:98%"></div></div>
+              <p id="wDesc1">Hạt phấn ngậm tinh chất tiệp vào da tức thì, che mờ lỗ chân lông và thâm đỏ.</p>
+            </div>
+            <div class="wb-row">
+              <div class="wb-top"><h4>Kiềm dầu vùng chữ T</h4><span id="wVal2">97%</span></div>
+              <div class="wb-track"><div class="wb-fill" id="wBar2" style="width:97%"></div></div>
+              <p id="wDesc2">Bề mặt ráo mịn như lụa, giữ độ sáng khỏe tự nhiên không bóng nhờn.</p>
+            </div>
+            <div class="wb-row">
+              <div class="wb-top"><h4>Độ bám màu son nhung</h4><span id="wVal3">99%</span></div>
+              <div class="wb-track"><div class="wb-fill" id="wBar3" style="width:99%"></div></div>
+              <p id="wDesc3">Sắc son lên chuẩn ngay đường lướt đầu tiên, mềm mượt không khô căng môi.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- REVIEWS -->
-    <section id="review" class="section-soft">
+    <section id="review" class="section-surface">
       <div class="container">
-        <div class="section-head">
-          <h2>Beauty Blogger & Khách Hàng Đánh Giá 4.9/5★</h2>
-          <p>Hơn 18.600 bộ đôi Cushion & Son VELOURA đã được đặt mua trong 3 tháng qua.</p>
+        <div class="section-head reveal">
+          <span class="kicker">Beauty Editor & KOL</span>
+          <h2>18.600+ Cô Gái Đã Chọn VELOURA Làm Bộ Đôi Chủ Lực</h2>
+          <p>Đánh giá trung bình 4.9/5★ từ người dùng thật và các chuyên gia trang điểm.</p>
         </div>
+
         <div class="review-grid">
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p>"Mình da dầu vùng chữ T mà đánh Cushion Veloura đi làm 10 tiếng về nền vẫn tiệp da mịn lì, không hề loang lổ hay trượt nền. Vỏ hộp màu vàng hồng sang xỉu!"</p>
-            <div class="review-meta"><strong>Khánh Linh · Content Creator</strong><span>Tông #02 Natural Silk</span></div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p>"Màu son #01 Velvet Rosewood đánh lên tôn da cực kỳ, chất son mềm như bơ không làm lộ rãnh môi. Mua combo được tặng thêm lõi refill siêu hời."</p>
-            <div class="review-meta"><strong>Phương Thảo · TP.HCM</strong><span>Combo Full Set</span></div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p>"Trang điểm vội buổi sáng chỉ mất 2 phút với bộ đôi này là đủ tự tin đi gặp đối tác cả ngày. Giao hàng đóng gói chỉn chu như quà tặng cao cấp."</p>
-            <div class="review-meta"><strong>Hoàng Yến · Hà Nội</strong><span>Tông #01 Ivory Glow</span></div>
-          </div>
+          <article class="review-card reveal">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p>"Da mình hỗn hợp dầu mà đánh Cushion Veloura đi quay 10 tiếng nền vẫn đẹp, không bị xuống tông xỉn màu. Hộp vỏ vàng hồng cầm ra đường sang cực kỳ."</p>
+            </div>
+            <div class="review-meta"><strong>Khánh Linh · Creator</strong><span>#02 Natural Silk</span></div>
+          </article>
+          <article class="review-card reveal">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p>"Son #01 Velvet Rosewood chất mịn như nhung, ăn uống nhẹ vẫn giữ lớp tint hồng đỏ tự nhiên. Mua combo còn được tặng thêm lõi Refill siêu hời."</p>
+            </div>
+            <div class="review-meta"><strong>Phương Thảo · TP.HCM</strong><span>Combo Nàng Thơ</span></div>
+          </article>
+          <article class="review-card reveal">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p>"Sáng bận đi làm chỉ dặm đúng 1 lớp Cushion rồi thoa son là gương mặt rạng rỡ cả ngày. Đóng gói hộp đen viền vàng như quà tặng hàng hiệu."</p>
+            </div>
+            <div class="review-meta"><strong>Hoàng Yến · Hà Nội</strong><span>#01 Ivory Glow</span></div>
+          </article>
         </div>
       </div>
     </section>
@@ -589,45 +983,61 @@
     <!-- ORDER -->
     <section id="dat-hang">
       <div class="container">
-        <div class="section-head">
-          <h2>Đặt Mua Ưu Đãi Bộ Sưu Tập VELOURA</h2>
-          <p>Chọn gói sản phẩm bên trái — màu sắc bạn đã chọn sẽ tự động lưu vào đơn hàng.</p>
+        <div class="section-head reveal">
+          <span class="kicker">VIP Collector's Offer</span>
+          <h2>Chọn Bộ Sưu Tập & Mở Khóa Quà Tặng Độc Quyền</h2>
+          <p>Màu Cushion & Son bạn đã chọn ở Studio phía trên được tự động gắn vào đơn hàng.</p>
         </div>
+
         <div class="order-grid">
-          <div id="dealList">
-            <div class="deal-card" data-deal="Cushion VELOURA (Tặng 1 lõi Refill) — 429.000đ">
-              <div>
-                <h4>1 Hộp Cushion + Tặng 1 Lõi Refill</h4>
-                <p style="font-size:13px; color:var(--ink-muted);">Kèm bông mút giọt nước cao cấp · Freeship</p>
+          <div>
+            <div class="gift-meter">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                <span style="color:var(--champagne); font-weight:600;">Quà tặng đi kèm gói bạn chọn</span>
+                <span id="giftCount" style="color:var(--ink-muted);">Đã mở khóa 3/3 quà</span>
               </div>
-              <div class="deal-price"><strong>429.000đ</strong><span>650.000đ</span></div>
+              <div class="gift-steps">
+                <div class="g-step unlocked" id="gs1">✓ Freeship Toàn Quốc</div>
+                <div class="g-step unlocked" id="gs2">✓ Tặng 1 Lõi Refill</div>
+                <div class="g-step unlocked" id="gs3">✓ Túi Da Paris Cao Cấp</div>
+              </div>
             </div>
 
-            <div class="deal-card active" data-deal="COMBO NÀNG THƠ: Cushion + Refill + Son Lì — 649.000đ">
-              <span class="deal-tag">Best Seller · Tiết kiệm 38%</span>
-              <div>
-                <h4>Combo Full Set: Cushion (Kèm Refill) + Son Lì Nhung</h4>
-                <p style="font-size:13px; color:var(--ink-muted);">Tặng kèm Túi Đựng Mỹ Phẩm Da Cao Cấp + Freeship</p>
+            <div id="dealList">
+              <div class="deal-card" data-deal="1 Hộp Cushion + Tặng 1 Lõi Refill — 429.000đ" data-gifts="2">
+                <div class="deal-info">
+                  <h4>1 Hộp Cushion + Tặng 1 Lõi Refill</h4>
+                  <p>Kèm bông mút giọt nước + Freeship toàn quốc</p>
+                </div>
+                <div class="deal-price"><strong>429.000đ</strong><span>650.000đ</span></div>
               </div>
-              <div class="deal-price"><strong>649.000đ</strong><span>1.050.000đ</span></div>
-            </div>
 
-            <div class="deal-card" data-deal="COMBO ĐÔI BẠN THÂN: 2 Cushion + 2 Son Lì — 1.190.000đ">
-              <div>
-                <h4>Combo 2 Set (2 Cushion + 2 Son Lì Tùy Chọn Màu)</h4>
-                <p style="font-size:13px; color:var(--ink-muted);">Giảm thêm 110.000đ + Tặng 2 Túi Mỹ Phẩm Cao Cấp</p>
+              <div class="deal-card active" data-deal="COMBO NÀNG THƠ: Cushion (Kèm Refill) + Son Lì — 649.000đ" data-gifts="3">
+                <span class="deal-tag">Best Seller · Tiết kiệm 38%</span>
+                <div class="deal-info">
+                  <h4>Combo Nàng Thơ: Cushion (Kèm Refill) + Son Lì</h4>
+                  <p>Freeship + Tặng Lõi Refill + Túi Đựng Mỹ Phẩm Da Cao Cấp</p>
+                </div>
+                <div class="deal-price"><strong>649.000đ</strong><span>1.050.000đ</span></div>
               </div>
-              <div class="deal-price"><strong>1.190.000đ</strong><span>2.100.000đ</span></div>
+
+              <div class="deal-card" data-deal="COMBO ĐÔI BẠN THÂN: 2 Cushion + 2 Son Lì — 1.190.000đ" data-gifts="3">
+                <div class="deal-info">
+                  <h4>Combo 2 Set (2 Cushion + 2 Son Lì Tùy Chọn)</h4>
+                  <p>Giảm thêm 110.000đ + Tặng 2 Túi Da Paris + 2 Lõi Refill</p>
+                </div>
+                <div class="deal-price"><strong>1.190.000đ</strong><span>2.100.000đ</span></div>
+              </div>
             </div>
           </div>
 
           <form class="form-box" id="makeupForm">
             <div class="form-group">
               <label>Gói ưu đãi đã chọn</label>
-              <input type="text" id="dealInput" readonly value="COMBO NÀNG THƠ: Cushion + Refill + Son Lì — 649.000đ" />
+              <input type="text" id="dealInput" readonly value="COMBO NÀNG THƠ: Cushion (Kèm Refill) + Son Lì — 649.000đ" />
             </div>
             <div class="form-group">
-              <label>Tông Cushion & Màu Son của bạn</label>
+              <label>Tông Cushion & Màu Son đã phối</label>
               <input type="text" id="shadeSummary" readonly value="Cushion #01 Ivory Glow + Son #01 Velvet Rosewood" />
             </div>
             <div class="form-group">
@@ -642,7 +1052,9 @@
               <label for="mAddr">Địa chỉ nhận hàng *</label>
               <input type="text" id="mAddr" required placeholder="Số nhà, phường/xã, quận/huyện, tỉnh/thành..." />
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; padding:15px;">XÁC NHẬN ĐẶT HÀNG NGAY</button>
+            <button type="submit" class="btn btn-satin" style="width:100%; padding:15px; font-size:14.5px;">
+              XÁC NHẬN ĐẶT HÀNG NGAY
+            </button>
           </form>
         </div>
       </div>
@@ -651,33 +1063,63 @@
 
   <div class="sticky-bar">
     <div>
-      <strong style="color:var(--rosewood); display:block;">649.000đ</strong>
-      <span style="font-size:11.5px; color:var(--ink-muted);">Combo Cushion + Son</span>
+      <strong id="stickyMakeupPrice">649.000đ</strong>
+      <span>Combo Cushion + Son + Quà</span>
     </div>
-    <a href="#dat-hang" class="btn btn-primary" style="padding:11px 22px;">Đặt Ngay</a>
+    <a href="#dat-hang" class="btn btn-crimson" style="padding:11px 20px;">Đặt Ngay</a>
   </div>
 
   <div class="modal" id="makeupModal">
     <div class="modal-card">
-      <h3>Đã Nhận Đơn Hàng!</h3>
+      <h3>Đã Ghi Nhận Đơn Hàng!</h3>
       <p id="makeupModalText"></p>
-      <button class="btn btn-primary" id="closeMakeupModal">Đóng lại</button>
+      <button type="button" class="btn btn-satin" id="closeMakeupModal">Đóng lại</button>
     </div>
   </div>
 
   <footer>
     <div class="container">
-      <p><strong>VELOURA PARIS</strong> — Case Study Landing Page Makeup (Cushion & Son Lì Cao Cấp)</p>
-      <p style="margin-top:6px;">Demo trưng bày trong Portfolio thiết kế Landing Page ngành Làm đẹp · <a href="../index.html" style="color:#E8B894; text-decoration:underline;">Quay lại Portfolio</a></p>
+      <p><strong style="color:var(--champagne);">VELOURA PARIS</strong> — Landing Page Trang Điểm Cao Cấp (Dark Haute-Couture Editorial)</p>
+      <p style="margin-top:6px;">Case Study trong Portfolio Thiết Kế Landing Page Ngành Làm Đẹp · <a href="../index.html" style="color:var(--champagne); text-decoration:underline;">Về Portfolio</a></p>
     </div>
   </footer>
 
   <script>
+    // Ambient Spotlight on fine pointer devices
+    const spotlight = document.getElementById('spotlight');
+    if (spotlight && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', e => {
+        spotlight.style.setProperty('--mx', e.clientX + 'px');
+        spotlight.style.setProperty('--my', e.clientY + 'px');
+      }, { passive: true });
+    }
+
+    // Reveal Observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Mobile Drawer
+    const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const openMenu = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+    const closeMenu = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+    document.getElementById('menuOpen').addEventListener('click', openMenu);
+    document.getElementById('menuClose').addEventListener('click', closeMenu);
+    backdrop.addEventListener('click', closeMenu);
+    document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', closeMenu));
+
+    // Virtual Shade & Lip Studio
     let currentCushion = 'Cushion #01 Ivory Glow';
     let currentLip = 'Son #01 Velvet Rosewood';
     const shadeSummary = document.getElementById('shadeSummary');
-
-    function updateSummary() {
+    function syncShade() {
       shadeSummary.value = `${currentCushion} + ${currentLip}`;
     }
 
@@ -686,10 +1128,11 @@
         document.querySelectorAll('#cushionSwatches .swatch-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentCushion = btn.dataset.name;
-        document.getElementById('cushionColor').style.background = btn.dataset.color;
+        document.getElementById('cushionPreview').style.background = btn.dataset.color;
+        document.getElementById('cushionAura').style.background = btn.dataset.color;
         document.getElementById('cushionTitle').textContent = btn.dataset.name;
         document.getElementById('cushionDesc').textContent = btn.dataset.desc;
-        updateSummary();
+        syncShade();
       });
     });
 
@@ -698,19 +1141,65 @@
         document.querySelectorAll('#lipSwatches .swatch-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentLip = btn.dataset.name;
-        document.getElementById('lipColor').style.background = btn.dataset.color;
+        document.getElementById('lipBullet').setAttribute('fill', btn.dataset.color);
+        document.getElementById('lipAura').style.background = btn.dataset.color;
         document.getElementById('lipTitle').textContent = btn.dataset.name;
         document.getElementById('lipDesc').textContent = btn.dataset.desc;
-        updateSummary();
+        syncShade();
       });
     });
 
+    // 16H Wear-Test Timeline Scrub
+    const wearData = {
+      8: [
+        [98, 'Hạt phấn ngậm tinh chất tiệp vào da tức thì, che mờ lỗ chân lông và thâm đỏ.'],
+        [97, 'Bề mặt ráo mịn như lụa, giữ độ sáng khỏe tự nhiên không bóng nhờn.'],
+        [99, 'Sắc son lên chuẩn ngay đường lướt đầu tiên, mềm mượt không khô căng môi.']
+      ],
+      13: [
+        [96, 'Dưới nhiệt độ nắng trưa, lớp nền vẫn khóa ẩm tốt, không bị cakey hai bên cánh mũi.'],
+        [95, 'Công nghệ hạt phấn hút dầu thừa giữ bề mặt da khô thoáng dễ chịu.'],
+        [94, 'Sau bữa trưa nhẹ, lớp son giữ sắc tươi tắn tự nhiên mà không lộ vân môi.']
+      ],
+      18: [
+        [95, 'Hiệu ứng tiệp da tự nhiên như da thật sau 10 tiếng làm việc văn phòng.'],
+        [93, 'Kiểm soát dầu ổn định, hoàn toàn không bị oxy hóa xuống tông xỉn màu.'],
+        [91, 'Đôi môi vẫn mềm ẩm nhờ tinh dầu Jojoba và bơ hạt mỡ dưỡng sâu.']
+      ],
+      23: [
+        [93, 'Cuối ngày vẫn giữ độ che phủ mịn màng, sẵn sàng cho mọi buổi hẹn tối.'],
+        [92, 'Không trôi nền hay đọng phấn ở rãnh cười sau 16 giờ hoạt động.'],
+        [89, 'Lớp stain nhung bám nhẹ đều màu, dễ dàng tẩy trang sạch êm dịu.']
+      ]
+    };
+    document.querySelectorAll('#timeTabs .time-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timeTabs .time-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const rows = wearData[btn.dataset.hour];
+        rows.forEach((r, i) => {
+          document.getElementById('wVal' + (i + 1)).textContent = r[0] + '%';
+          document.getElementById('wBar' + (i + 1)).style.width = r[0] + '%';
+          document.getElementById('wDesc' + (i + 1)).textContent = r[1];
+        });
+      });
+    });
+
+    // Deal Selection & Gift Unlock Meter
     const dealInput = document.getElementById('dealInput');
+    const stickyMakeupPrice = document.getElementById('stickyMakeupPrice');
+    const giftCount = document.getElementById('giftCount');
     document.querySelectorAll('.deal-card').forEach(card => {
       card.addEventListener('click', () => {
         document.querySelectorAll('.deal-card').forEach(c => c.classList.remove('active'));
         card.classList.add('active');
         dealInput.value = card.dataset.deal;
+        stickyMakeupPrice.textContent = card.querySelector('.deal-price strong').textContent;
+        const g = Number(card.dataset.gifts);
+        giftCount.textContent = `Đã mở khóa ${g}/3 quà`;
+        document.getElementById('gs1').classList.toggle('unlocked', g >= 1);
+        document.getElementById('gs2').classList.toggle('unlocked', g >= 2);
+        document.getElementById('gs3').classList.toggle('unlocked', g >= 3);
       });
     });
 
@@ -719,10 +1208,10 @@
       e.preventDefault();
       const name = document.getElementById('mName').value.trim();
       document.getElementById('makeupModalText').textContent =
-        `Cảm ơn ${name}! Đơn hàng "${dealInput.value}" (${shadeSummary.value}) đã được ghi nhận (Bản demo Portfolio CRO).`;
+        `Cảm ơn ${name}! Đơn hàng "${dealInput.value}" (${shadeSummary.value}) đã được ghi nhận (Demo CRO VELOURA PARIS).`;
       modal.classList.add('open');
       e.target.reset();
-      updateSummary();
+      syncShade();
     });
     document.getElementById('closeMakeupModal').addEventListener('click', () => modal.classList.remove('open'));
   </script>

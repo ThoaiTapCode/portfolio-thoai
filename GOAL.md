@@ -28,6 +28,22 @@ c:\xampp\htdocs\Thoai\
 │   └── index.html             # LP 1: LUMIÈRE CELL — Serum Tế Bào Gốc & Dưỡng Trắng
 ├── lp-makeup/
 │   └── index.html             # LP 2: VELOURA PARIS — Cushion Tinh Chất & Son Lì Nhung
-└── lp-device/
-    └── index.html             # LP 3: AURA LIFT — Máy Bấm Mi Nhiệt & Máy Rửa Mặt Sóng Âm
+├── lp-device/
+│   └── index.html             # LP 3: AURA LIFT — Máy Bấm Mi Nhiệt & Máy Rửa Mặt Sóng Âm
 ```
+
+---
+
+## PHASE 2: Nâng Cấp 3 Landing Page Theo 3 Phong Cách Độc Bản & Chuẩn Responsive
+
+| Landing Page | Phong cách thiết kế | Bảng màu & Typography | Hiệu ứng & Module CRO sáng tạo |
+|---|---|---|---|
+| **LP 1: LUMIÈRE CELL** (`lp-skincare/`) | **Organic Botanical & Swiss Clinical Luxury** (Sáng tinh khiết) | Alabaster `#FBF9F4`, Mineral Stone `#F0EAE0`, Deep Forest `#192B24`, Champagne Gold `#C29B52`, Terracotta `#B84A39` · `Cormorant Garamond` + `Be Vietnam Pro` | Scroll Progress Thread, Organic Arch Hero + Parallax, Infinite Marquee, Before/After Skin Slider (kéo thả & cảm ứng), 3-Layer Epidermis Penetration Explorer SVG, SVG Progress Ring Clinical Timeline (7/14/28 ngày), Lọc review theo loại da |
+| **LP 2: VELOURA PARIS** (`lp-makeup/`) | **Dark Haute-Couture Noir & Velvet Crimson Editorial** (Nền tối Paris) | Obsidian Velvet `#0D0A0B`, Espresso Noir `#191214`, Velvet Crimson `#B8253B`, Satin Champagne `#E2C199`, Silk Ivory `#F7F0EA` · `Playfair Display` + `Be Vietnam Pro` | Ambient Spotlight theo con trỏ, 3D Hover Tilt Lookbook, Satin Marquee, Virtual Shade & Lip Studio (chọn 3 Cushion + 4 Son đổi màu thỏi son SVG & ambient aura), 16H Wear-Test Timeline Scrub, Thanh tiến trình mở khóa quà tặng VIP |
+| **LP 3: AURA LIFT** (`lp-device/`) | **Apple-Grade Minimalist Precision Beauty Tech** (Công nghệ tối giản) | Porcelain Titanium `#F3F4F6`, Pure White `#FFFFFF`, Deep Graphite `#111419`, Rose Gold `#C27A6A`, Soft Blush `#F7EAE6`, Tech Emerald `#157A54` · `Plus Jakarta Sans` + `Be Vietnam Pro` + `JetBrains Mono` | Sóng âm T-Sonic đồng tâm Hero, 4 điểm chạm giải phẫu sản phẩm (Hotspot Pins), Live Interactive Device Simulator (AuraCurl 65°C–85°C SVG + AuraClean sóng âm 1–5 cấp độ SVG), Asymmetric Bento Grid, Bảng so sánh đối chiếu & Tech Configurator |
+
+### Cam kết kỹ thuật & Responsive
+- Zero Horizontal Overflow (`overflow-x: clip` trên `html, body`), hiển thị sắc nét từ `320px–390px` (Mobile) đến `768px` (Tablet) và `1440px+` (Desktop).
+- Header tinh gọn kèm Mobile Drawer Menu, Sticky Mobile CTA kính mờ.
+- Chuyển động mượt 60fps (`IntersectionObserver` staggered reveal) và hỗ trợ `@media (prefers-reduced-motion: reduce)`.
+- Không sử dụng bất kỳ tông màu tím/violet nào.
