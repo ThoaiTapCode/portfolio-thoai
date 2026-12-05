@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE CELL — Tinh Chất Tế Bào Gốc Dưỡng Trắng & Mờ Nám Chuyên Sâu</title>
+  <meta name="description" content="Serum tế bào gốc LUMIÈRE CELL chuẩn phòng lab Pháp. Mờ thâm nám, phục hồi hàng rào da và căng bóng rạng rỡ chỉ sau 14 ngày." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FDFBF7;
+      --bg-soft: #F5EFE6;
+      --bg-card: #FFFFFF;
+      --ink: #1E1B18;
+      --ink-muted: #615850;
+      --gold: #B68D40;
+      --gold-dark: #946F2A;
+      --gold-soft: #EFE3CC;
+      --olive: #2A3B32;
+      --border: #E8DFD1;
+      --danger: #B44335;
+      --radius: 16px;
+      --shadow: 0 18px 45px rgba(30, 27, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Announcement */
+    .top-bar {
+      background: var(--olive);
+      color: #F7F1E5;
+      font-size: 13px;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: 0.02em;
+    }
+    .top-bar strong { color: #E8C782; font-weight: 600; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+    .brand-logo span { color: var(--gold); }
+    .back-pill {
+      font-size: 12px;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .back-pill:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+    .nav {
+      display: none;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav a:hover { color: var(--gold-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #C69C4E, #9C742B);
+      color: #FFFDF8;
+      box-shadow: 0 10px 25px rgba(182, 141, 64, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(182, 141, 64, 0.42); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: #FFF; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 64px;
+      background: radial-gradient(circle at 80% 20%, #F4E9D5 0%, rgba(253,251,247,0) 55%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-dark);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+    .usp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .usp-pill {
+      background: #FFF;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .usp-pill i { color: var(--gold-dark); font-style: normal; font-weight: 700; }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .price-now {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--olive);
+    }
+    .price-old {
+      font-size: 17px;
+      color: #9A9086;
+      text-decoration: line-through;
+    }
+    .price-badge {
+      background: var(--danger);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .trust-item span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+    .hero-img-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 5;
+      background: #EFE7DA;
+    }
+    .hero-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .floating-proof {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+    .floating-proof .score {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1;
+    }
+    .floating-proof p { font-size: 12.5px; color: var(--ink-muted); }
+    .floating-proof strong { color: var(--ink); display: block; font-size: 13.5px; }
+
+    /* Section base */
+    section { padding: 72px 0; }
+    .section-soft { background: var(--bg-soft); }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 15.5px;
+    }
+
+    /* Pain Points */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .pain-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .pain-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pain-card h3 {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .pain-card p { font-size: 14px; color: var(--ink-muted); }
+
+    /* Ingredients */
+    .ing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .ing-media {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+    }
+    .ing-media img { width: 100%; height: 100%; object-fit: cover; }
+    .ing-list {
+      display: grid;
+      gap: 16px;
+    }
+    .ing-item {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .ing-pct {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      color: var(--gold-dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold-soft);
+    }
+    .ing-item h4 { font-size: 15.5px; margin-bottom: 4px; }
+    .ing-item p { font-size: 13.5px; color: var(--ink-muted); }
+
+    /* Clinical Results Interactive Tabs */
+    .clinical-box {
+      background: var(--olive);
+      color: #F8F4EC;
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: var(--shadow);
+    }
+    .clinical-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.08);
+      color: #E7DFD2;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gold);
+      color: #1E1B18;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .clinical-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .metric-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #E8C782;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .metric-card p { font-size: 14px; color: #E4DDD0; }
+    .clinical-note {
+      text-align: center;
+      font-size: 13px;
+      color: #C7BEB0;
+    }
+
+    /* Reviews */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .review-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .stars { color: #C69C4E; letter-spacing: 2px; font-size: 15px; margin-bottom: 10px; }
+    .review-text { font-size: 14.5px; color: var(--ink); font-style: italic; }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--bg-soft);
+      font-size: 13px;
+    }
+    .reviewer strong { display: block; color: var(--ink); }
+    .skin-tag {
+      background: var(--bg-soft);
+      color: var(--gold-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Offer & Order Form */
+    .offer-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .combo-list {
+      display: grid;
+      gap: 16px;
+    }
+    .combo-card {
+      background: #FFF;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .combo-card.selected {
+      border-color: var(--gold);
+      background: #FFFBF2;
+      box-shadow: 0 10px 28px rgba(182, 141, 64, 0.16);
+    }
+    .combo-badge {
+      position: absolute;
+      top: -11px;
+      left: 20px;
+      background: var(--olive);
+      color: #E8C782;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .combo-info h4 { font-size: 16px; margin-bottom: 4px; }
+    .combo-info p { font-size: 13px; color: var(--ink-muted); }
+    .combo-price { text-align: right; white-space: nowrap; }
+    .combo-price strong { display: block; font-size: 20px; color: var(--olive); }
+    .combo-price span { font-size: 12.5px; color: #9A9086; text-decoration: line-through; }
+
+    .order-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .countdown-bar {
+      background: #FDF3E3;
+      border: 1px solid #EBD4AA;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #FFF;
+    }
+    .order-guarantee {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Sticky Mobile CTA */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 60;
+    }
+    .sticky-cta .mini-price strong { color: var(--olive); font-size: 17px; display: block; line-height: 1.1; }
+    .sticky-cta .mini-price span { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 15, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFF;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .modal-box h3 { font-size: 28px; margin-bottom: 10px; color: var(--olive); }
+    .modal-box p { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
+
+    footer {
+      background: #1A1815;
+      color: #BEB5A8;
+      padding: 40px 0;
+      font-size: 13px;
+      text-align: center;
+    }
+    footer strong { color: #F5EFE6; }
+
+    @media (min-width: 860px) {
+      body { padding-bottom: 0; }
+      .nav { display: flex; }
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
+      .ing-grid { grid-template-columns: 0.95fr 1.05fr; gap: 48px; }
+      .offer-wrap { grid-template-columns: 1.05fr 0.95fr; gap: 36px; }
+      .sticky-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ƯU ĐÃI ĐỘC QUYỀN HÔM NAY: <strong>GIẢM ĐẾN 42% + FREESHIP TOÀN QUỐC</strong> — Kiểm tra hàng trước khi thanh toán
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#top" class="brand-logo">LUMIÈRE<span>CELL</span></a>
+        <a href="../index.html" class="back-pill">← Về Portfolio</a>
+      </div>
+      <nav class="nav">
+        <a href="#van-de">Vấn đề da</a>
+        <a href="#thanh-phan">Hoạt chất vàng</a>
+        <a href="#hieu-qua">Kiểm chứng 14 ngày</a>
+        <a href="#review">Khách hàng</a>
+      </nav>
+      <a href="#dat-hang" class="btn btn-primary">Nhận ưu đãi ngay</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Công nghệ tế bào gốc chuẩn Lab Pháp</span>
+          <h1>Tái Sinh Làn Da <em>Căng Bóng</em> & Mờ Thâm Nám Sau 14 Ngày</h1>
+          <p class="hero-sub">
+            Tinh chất LUMIÈRE CELL kết hợp <strong>5% Niacinamide tinh khiết</strong> cùng <strong>3% Tranexamic Acid & 5-Peptide</strong> giúp cắt đứt sắc tố melanin tận gốc, phục hồi hàng rào ẩm mà không gây châm chích.
+          </p>
+          <div class="usp-pills">
+            <span class="usp-pill"><i>✓</i> Mờ thâm nám rõ rệt</span>
+            <span class="usp-pill"><i>✓</i> Thẩm thấu sau 15 giây</span>
+            <span class="usp-pill"><i>✓</i> 0% Cồn · 0% Paraben</span>
+          </div>
+          <div class="price-box">
+            <span class="price-now">590.000đ</span>
+            <span class="price-old">890.000đ</span>
+            <span class="price-badge">TIẾT KIỆM 34%</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#dat-hang" class="btn btn-primary">Đặt Mua Ngay — Quà Tặng Kèm</a>
+            <a href="#thanh-phan" class="btn btn-outline">Xem Bảng Thành Phần</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>12.400+</strong>
+              <span>Chai đã bán ra</span>
+            </div>
+            <div class="trust-item">
+              <strong>4.9 / 5 ★</strong>
+              <span>1.280+ đánh giá thực</span>
+            </div>
+            <div class="trust-item">
+              <strong>100%</strong>
+              <span>Hoàn tiền nếu kích ứng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-img-frame">
+            <img src="../assets/images/skincare-hero.jpg" alt="Tinh chất LUMIÈRE CELL dưỡng trắng mờ nám cao cấp" />
+          </div>
+          <div class="floating-proof">
+            <div>
+              <strong>Chứng nhận da liễu Dermatest</strong>
+              <p>An toàn cho cả làn da nhạy cảm & sau liệu trình xâm lấn</p>
+            </div>
+            <div class="score">94%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAIN POINTS -->
+    <section id="van-de" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Làn Da Của Bạn Đang Gặp Phải Những Dấu Hiệu Này?</h2>
+          <p>Sau tuổi 25, tốc độ tái tạo tế bào giảm 30% khiến dưỡng chất thông thường khó thẩm thấu sâu vào lớp trung bì.</p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card">
+            <div class="pain-num">01</div>
+            <h3>Da xỉn màu, thiếu sức sống</h3>
+            <p>Dù dưỡng ẩm đều đặn nhưng nền da vẫn tối màu, mệt mỏi và dễ xuống tông vào cuối ngày.</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-num">02</div>
+            <h3>Nám mảng, thâm sau mụn</h3>
+            <p>Các đốm nâu hai bên gò má đậm dần dưới tác động tia UV và ánh sáng xanh màn hình.</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-num">03</div>
+            <h3>Khô căng, lớp nền mốc</h3>
+            <p>Hàng rào ẩm suy yếu khiến da vừa đổ dầu vùng chữ T vừa bong tróc khi trang điểm.</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-num">04</div>
+            <h3>Lỗ chân lông to, kém đàn hồi</h3>
+            <p>Bề mặt da kém mịn màng, xuất hiện nếp nhăn li ti quanh khóe mắt và rãnh cười.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INGREDIENTS -->
+    <section id="thanh-phan">
+      <div class="container">
+        <div class="section-head">
+          <h2>Công Thức "Tỷ Lệ Vàng" Chuẩn Dược Mỹ Phẩm</h2>
+          <p>Mỗi giọt tinh chất cô đặc chứa bộ tứ hoạt chất được kiểm định nồng độ tối ưu cho làn da phụ nữ Á Đông.</p>
+        </div>
+        <div class="ing-grid">
+          <div class="ing-media">
+            <img src="../assets/images/skincare-texture.jpg" alt="Kết cấu tinh chất LUMIÈRE CELL thẩm thấu nhanh" />
+          </div>
+          <div class="ing-list">
+            <div class="ing-item">
+              <div class="ing-pct">5%</div>
+              <div>
+                <h4>Niacinamide Tinh Khiết (Đức)</h4>
+                <p>Ức chế vận chuyển hắc tố melanin lên bề mặt da, se khít lỗ chân lông và kiểm soát bã nhờn.</p>
+              </div>
+            </div>
+            <div class="ing-item">
+              <div class="ing-pct">3%</div>
+              <div>
+                <h4>Tranexamic Acid Phức Hợp</h4>
+                <p>Hoạt chất vàng trong điều trị nám mảng & thâm mụn đỏ, làm sáng đều màu da an toàn không bào mòn.</p>
+              </div>
+            </div>
+            <div class="ing-item">
+              <div class="ing-pct">5X</div>
+              <div>
+                <h4>Peptide Tế Bào Gốc Thực Vật</h4>
+                <p>Kích thích tăng sinh Collagen tự thân, nâng đỡ cấu trúc da căng mướt và săn chắc rõ rệt.</p>
+              </div>
+            </div>
+            <div class="ing-item">
+              <div class="ing-pct">HA</div>
+              <div>
+                <h4>Hyaluronic Acid Đa Phân Tử</h4>
+                <p>Cấp ẩm sâu 3 tầng biểu bì, khóa nước suốt 24 giờ cho hiệu ứng da ngậm nước "Glass Skin".</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLINICAL TIMELINE -->
+    <section id="hieu-qua" class="section-soft">
+      <div class="container">
+        <div class="clinical-box">
+          <div class="section-head" style="margin-bottom: 28px;">
+            <h2 style="color:#FFFDF8;">Hiệu Quả Kiểm Chứng Qua Từng Giai Đoạn</h2>
+            <p style="color:#D6CEC0;">Chọn mốc thời gian để xem sự thay đổi thực tế trên 150 tình nguyện viên nữ độ tuổi 24–42.</p>
+          </div>
+          <div class="clinical-tabs" role="tablist">
+            <button class="tab-btn active" data-stage="7">Sau 7 Ngày</button>
+            <button class="tab-btn" data-stage="14">Sau 14 Ngày</button>
+            <button class="tab-btn" data-stage="28">Sau 28 Ngày</button>
+          </div>
+          <div class="clinical-metrics" id="clinicalMetrics">
+            <div class="metric-card">
+              <div class="metric-val" id="m1">91%</div>
+              <p id="d1">Cảm nhận làn da mềm mịn, đủ ẩm và giảm đổ dầu rõ rệt vào buổi sáng.</p>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="m2">84%</div>
+              <p id="d2">Bề mặt da căng bóng hơn, lớp trang điểm tiệp mịn không còn mốc nền.</p>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="m3">98%</div>
+              <p id="d3">Không ghi nhận tình trạng kích ứng, châm chích hay bít tắc lỗ chân lông.</p>
+            </div>
+          </div>
+          <p class="clinical-note">*Kết quả khảo sát nội bộ trên nhóm khách hàng sử dụng đều đặn 2 lần sáng – tối kết hợp kem chống nắng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="review">
+      <div class="container">
+        <div class="section-head">
+          <h2>Khách Hàng Nói Gì Về LUMIÈRE CELL?</h2>
+          <p>Hơn 12.400 phụ nữ Việt đã chọn LUMIÈRE CELL làm bước tinh chất chủ lực trong chu trình dưỡng da mỗi ngày.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">"Chất serum lỏng nhẹ, thoa lên thấm ngay không hề bết dính. Mình dùng hết 1 chai sau 3 tuần thấy vết thâm mụn hai bên má mờ hẳn, sáng ngủ dậy da căng bóng thích cực kỳ."</p>
+            </div>
+            <div class="reviewer">
+              <div><strong>Nguyễn Minh Anh (29 tuổi)</strong><span>TP. Hồ Chí Minh</span></div>
+              <span class="skin-tag">Da hỗn hợp thiên dầu</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">"Sau sinh mình bị sạm nám nhẹ vùng gò má, da lại rất nhạy cảm. Dùng LUMIÈRE CELL êm ru không châm chích, sang tuần thứ 4 da sáng bật tông tự nhiên, chồng còn khen dạo này trẻ ra."</p>
+            </div>
+            <div class="reviewer">
+              <div><strong>Trần Thu Hà (34 tuổi)</strong><span>Hà Nội</span></div>
+              <span class="skin-tag">Da nám & nhạy cảm</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">"Thiết kế chai cầm rất đầm tay, sang như hàng cao cấp Âu Mỹ. Mình mua combo 2 chai được tặng thêm máy đẩy tinh chất mini, tính ra cực kỳ hời so với chất lượng."</p>
+            </div>
+            <div class="reviewer">
+              <div><strong>Lê Ngọc Trâm (26 tuổi)</strong><span>Đà Nẵng</span></div>
+              <span class="skin-tag">Da khô xỉn màu</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFER & ORDER -->
+    <section id="dat-hang" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Chọn Liệu Trình Ưu Đãi Độc Quyền Hôm Nay</h2>
+          <p>Miễn phí giao hàng toàn quốc · Kiểm tra tem chính hãng trước khi thanh toán.</p>
+        </div>
+        <div class="offer-wrap">
+          <div class="combo-list" id="comboList">
+            <div class="combo-card" data-combo="1 Chai LUMIÈRE CELL 30ml (590.000đ)">
+              <div class="combo-info">
+                <h4>Gói Trải Nghiệm — 1 Chai 30ml</h4>
+                <p>Dùng 45 ngày · Tặng 02 mặt nạ phục hồi B5</p>
+              </div>
+              <div class="combo-price">
+                <strong>590.000đ</strong>
+                <span>890.000đ</span>
+              </div>
+            </div>
+
+            <div class="combo-card selected" data-combo="Combo 2 Chai Chuyên Sâu (1.090.000đ)">
+              <span class="combo-badge">Được chọn nhiều nhất · Tiết kiệm 39%</span>
+              <div class="combo-info">
+                <h4>Combo 2 Chai — Liệu Trình Mờ Nám 90 Ngày</h4>
+                <p>Freeship + Tặng Kem Chống Nắng Nâng Tông 30ml (Trị giá 320k)</p>
+              </div>
+              <div class="combo-price">
+                <strong>1.090.000đ</strong>
+                <span>1.780.000đ</span>
+              </div>
+            </div>
+
+            <div class="combo-card" data-combo="Combo 3 Chai VIP (1.550.000đ)">
+              <span class="combo-badge" style="background:#B68D40; color:#FFF;">Tiết kiệm tối đa 42%</span>
+              <div class="combo-info">
+                <h4>Combo 3 Chai VIP — Tái Sinh Toàn Diện</h4>
+                <p>Freeship + Tặng Kem Chống Nắng + Máy Đẩy Tinh Chất Ion Mini</p>
+              </div>
+              <div class="combo-price">
+                <strong>1.550.000đ</strong>
+                <span>2.670.000đ</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="order-card" id="orderForm">
+            <div class="countdown-bar">
+              <span>Ưu đãi kết thúc sau:</span>
+              <span class="timer" id="countdown">02 : 48 : 19</span>
+            </div>
+            <div class="form-group">
+              <label for="fullname">Họ và tên *</label>
+              <input type="text" id="fullname" required placeholder="Nhập họ tên của bạn..." />
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại nhận hàng *</label>
+              <input type="tel" id="phone" required placeholder="Ví dụ: 0912 345 678" />
+            </div>
+            <div class="form-group">
+              <label for="address">Địa chỉ giao hàng *</label>
+              <input type="text" id="address" required placeholder="Số nhà, đường, phường/xã, quận/huyện..." />
+            </div>
+            <div class="form-group">
+              <label for="selectedCombo">Gói ưu đãi đã chọn</label>
+              <input type="text" id="selectedCombo" readonly value="Combo 2 Chai Chuyên Sâu (1.090.000đ)" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:15px; font-size:15px;">
+              HOÀN TẤT ĐẶT HÀNG NGAY
+            </button>
+            <div class="order-guarantee">
+              <span>✓ Kiểm hàng trước khi trả</span>
+              <span>✓ Chính hãng 100%</span>
+              <span>✓ Đổi trả 30 ngày</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta">
+    <div class="mini-price">
+      <strong>590.000đ</strong>
+      <span>Giảm 34% · Freeship</span>
+    </div>
+    <a href="#dat-hang" class="btn btn-primary" style="padding:11px 22px;">Đặt Mua Ngay</a>
+  </div>
+
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-box">
+      <h3>Đặt Hàng Thành Công!</h3>
+      <p id="modalMsg">Chuyên viên LUMIÈRE CELL sẽ gọi điện xác nhận đơn hàng của bạn trong vòng 15 phút.</p>
+      <button class="btn btn-primary" id="closeModal">Đóng lại</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><strong>LUMIÈRE CELL PARIS</strong> — Case Study Landing Page Mỹ Phẩm Cao Cấp (Thiết kế chuẩn CRO)</p>
+      <p style="margin-top:6px;">Demo trưng bày trong Portfolio thiết kế Landing Page ngành Làm đẹp · <a href="../index.html" style="color:#E8C782; text-decoration:underline;">Quay lại Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Clinical Tabs
+    const stageData = {
+      7: [
+        ['91%', 'Cảm nhận làn da mềm mịn, đủ ẩm và giảm đổ dầu rõ rệt vào buổi sáng.'],
+        ['84%', 'Bề mặt da căng bóng hơn, lớp trang điểm tiệp mịn không còn mốc nền.'],
+        ['98%', 'Không ghi nhận tình trạng kích ứng, châm chích hay bít tắc lỗ chân lông.']
+      ],
+      14: [
+        ['94%', 'Nền da sáng rạng rỡ và đều màu hơn thấy rõ dưới ánh sáng tự nhiên.'],
+        ['89%', 'Các vết thâm mụn mới và đốm sạm mờ đi đáng kể, bề mặt da mượt mà.'],
+        ['92%', 'Lỗ chân lông vùng chữ T và hai bên cánh mũi thu nhỏ trông thấy.']
+      ],
+      28: [
+        ['96%', 'Cải thiện rõ rệt vùng nám mảng lâu năm, sắc da trong trẻo khỏe mạnh.'],
+        ['93%', 'Độ đàn hồi da tăng cao, giảm các nếp nhăn li ti do thiếu ẩm.'],
+        ['97%', 'Khách hàng hài lòng và tiếp tục duy trì sử dụng cho liệu trình kế tiếp.']
+      ]
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const rows = stageData[btn.dataset.stage];
+        rows.forEach((r, idx) => {
+          document.getElementById('m' + (idx + 1)).textContent = r[0];
+          document.getElementById('d' + (idx + 1)).textContent = r[1];
+        });
+      });
+    });
+
+    // Combo Selector
+    const comboInput = document.getElementById('selectedCombo');
+    document.querySelectorAll('.combo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.combo-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        comboInput.value = card.dataset.combo;
+      });
+    });
+
+    // Countdown Timer
+    let totalSeconds = 2 * 3600 + 48 * 60 + 19;
+    const timerEl = document.getElementById('countdown');
+    setInterval(() => {
+      if (totalSeconds > 0) totalSeconds--;
+      const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSeconds % 60).padStart(2, '0');
+      timerEl.textContent = `${h} : ${m} : ${s}`;
+    }, 1000);
+
+    // Form Submit
+    const modal = document.getElementById('successModal');
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('fullname').value.trim();
+      const combo = comboInput.value;
+      document.getElementById('modalMsg').textContent =
+        `Cảm ơn ${name}! Đơn hàng "${combo}" đã được ghi nhận. Đây là bản demo Landing Page chuẩn CRO trong Portfolio.`;
+      modal.classList.add('open');
+      e.target.reset();
+      comboInput.value = combo;
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  </script>
+</body>
+</html>

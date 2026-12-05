@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA LIFT — Máy Bấm Mi Nhiệt Ion & Máy Rửa Mặt Sóng Âm Cao Cấp</title>
+  <meta name="description" content="Thiết bị làm đẹp công nghệ cao AURA LIFT: Máy bấm mi nhiệt làm cong tự nhiên 24H không gãy mi và Máy rửa mặt sóng âm IPX7 làm sạch sâu 99.5%." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFAFB;
+      --bg-blush: #F6ECE9;
+      --card: #FFFFFF;
+      --ink: #171A1F;
+      --ink-muted: #5A606B;
+      --rosegold: #B77A6C;
+      --rosegold-dark: #965D50;
+      --border: #E7E2DF;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(23, 26, 31, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 76px;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.12; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .top-notice {
+      background: var(--ink);
+      color: #F4EFEA;
+      text-align: center;
+      font-size: 13px;
+      padding: 10px 16px;
+    }
+    .top-notice strong { color: #E8B4A7; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 251, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 14px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .logo span { color: var(--rosegold); }
+    .back-link {
+      font-size: 12px;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .back-link:hover { border-color: var(--rosegold); color: var(--rosegold-dark); }
+    .nav { display: none; gap: 26px; font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+    .nav a:hover { color: var(--rosegold-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rosegold), var(--rosegold-dark));
+      color: #FFF;
+      box-shadow: 0 12px 26px rgba(183, 122, 108, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(183, 122, 108, 0.4); }
+    .btn-dark {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 68px;
+      background: radial-gradient(circle at 82% 24%, #F4E4DF 0%, rgba(250,250,251,0) 52%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rosegold-dark);
+      background: var(--bg-blush);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { color: var(--rosegold-dark); font-style: italic; }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      max-width: 530px;
+    }
+    .spec-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .spec-pill {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+    .spec-pill strong { display: block; font-size: 16px; color: var(--ink); }
+    .spec-pill span { font-size: 12.5px; color: var(--ink-muted); }
+
+    .hero-img-box {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      background: #F1EAE7;
+    }
+    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    section { padding: 72px 0; }
+    .section-blush { background: var(--bg-blush); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 10px; }
+    .section-head p { color: var(--ink-muted); font-size: 15.5px; }
+
+    /* Interactive Device Switcher */
+    .device-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .d-tab {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+    .d-tab.active {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+    .device-detail {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .device-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+    .device-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .feature-list { list-style: none; display: grid; gap: 14px; margin-top: 18px; }
+    .feature-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .feature-list strong { color: var(--rosegold-dark); display: block; margin-bottom: 2px; }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #FFF;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    th { background: var(--ink); color: #FFF; font-weight: 600; }
+    th.highlight { background: var(--rosegold-dark); }
+    td.good { color: #1E6B47; font-weight: 600; background: #FBF6F4; }
+    td.bad { color: #7C7F85; }
+
+    /* Guarantee Strip */
+    .guarantee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .g-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .g-icon {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--rosegold-dark);
+      margin-bottom: 8px;
+    }
+    .g-card h4 { font-size: 15.5px; margin-bottom: 6px; }
+    .g-card p { font-size: 13.5px; color: var(--ink-muted); }
+
+    /* Order */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .pack-card {
+      background: #FFF;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .pack-card.active {
+      border-color: var(--rosegold-dark);
+      background: #FFF8F6;
+      box-shadow: 0 12px 26px rgba(183, 122, 108, 0.14);
+    }
+    .pack-tag {
+      position: absolute;
+      top: -11px;
+      left: 18px;
+      background: var(--ink);
+      color: #F3C4B8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .pack-price { text-align: right; white-space: nowrap; }
+    .pack-price strong { display: block; font-size: 20px; color: var(--rosegold-dark); }
+    .pack-price span { font-size: 12.5px; color: #999; text-decoration: line-through; }
+
+    .order-box {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+    }
+    .form-group input:focus { outline: none; border-color: var(--rosegold); background: #FFF; }
+
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(250, 250, 251, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 60;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 28, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #FFF;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .modal-card h3 { font-size: 28px; color: var(--rosegold-dark); margin-bottom: 10px; }
+    .modal-card p { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
+
+    footer {
+      background: var(--ink);
+      color: #B4B8C0;
+      text-align: center;
+      padding: 38px 0;
+      font-size: 13px;
+    }
+
+    @media (min-width: 860px) {
+      body { padding-bottom: 0; }
+      .nav { display: flex; }
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+      .device-detail { grid-template-columns: 0.95fr 1.05fr; }
+      .order-grid { grid-template-columns: 1.05fr 0.95fr; }
+      .sticky-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-notice">
+    BẢO HÀNH ĐIỆN TỬ <strong>1 ĐỔI 1 TRONG 12 THÁNG</strong> · Giảm 35% khi mua Combo 2 Thiết Bị Làm Đẹp AURA LIFT
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="logo">AURA<span>LIFT</span></a>
+        <a href="../index.html" class="back-link">← Về Portfolio</a>
+      </div>
+      <nav class="nav">
+        <a href="#cong-nghe">Công Nghệ</a>
+        <a href="#so-sanh">So Sánh</a>
+        <a href="#bao-hanh">Bảo Hành</a>
+      </nav>
+      <a href="#dat-hang" class="btn btn-primary">Đặt Mua Ưu Đãi</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Beauty Tech Chuẩn Spa Tại Nhà</span>
+          <h1>Mi Cong Tự Nhiên <em>24 Giờ</em> & Làn Da Sạch Sâu Chuẩn Sóng Âm</h1>
+          <p class="hero-desc">
+            Bộ đôi thiết bị làm đẹp <strong>AURA LIFT</strong> gồm Máy Bấm Mi Nhiệt Ion kiểm soát nhiệt thông minh và Máy Rửa Mặt Sóng Âm 8.500 nhịp/phút giúp nâng tầm chu trình chăm sóc sắc đẹp chỉ trong 2 phút mỗi ngày.
+          </p>
+          <div class="spec-pills">
+            <div class="spec-pill"><strong>10 Giây Làm Nóng</strong><span>Cảm biến silicon không bỏng mí</span></div>
+            <div class="spec-pill"><strong>8.500 Nhịp/Phút</strong><span>Sạch sâu 99.5% bụi mịn & dầu thừa</span></div>
+            <div class="spec-pill"><strong>Chống Nước IPX7</strong><span>An toàn tuyệt đối trong phòng tắm</span></div>
+            <div class="spec-pill"><strong>Sạc Nhanh Type-C</strong><span>1 lần sạc dùng liên tục 45 ngày</span></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a href="#dat-hang" class="btn btn-primary">Săn Combo 890.000đ (-35%)</a>
+            <a href="#cong-nghe" class="btn btn-dark">Khám Phá Công Nghệ</a>
+          </div>
+        </div>
+
+        <div class="hero-img-box">
+          <img src="../assets/images/device-hero.jpg" alt="Bộ đôi máy bấm mi nhiệt và máy rửa mặt sóng âm AURA LIFT" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICE SWITCHER -->
+    <section id="cong-nghe" class="section-blush">
+      <div class="container">
+        <div class="section-head">
+          <h2>Chi Tiết Công Nghệ Từng Thiết Bị</h2>
+          <p>Chuyển đổi giữa 2 sản phẩm để xem thông số kỹ thuật và lợi ích vượt trội.</p>
+        </div>
+
+        <div class="device-tabs">
+          <button type="button" class="d-tab active" data-dev="curl">01. Máy Bấm Mi Nhiệt Ion AuraCurl</button>
+          <button type="button" class="d-tab" data-dev="clean">02. Máy Rửa Mặt Sóng Âm AuraClean</button>
+        </div>
+
+        <div class="device-detail">
+          <div class="device-photo">
+            <img id="devImg" src="../assets/images/device-lifestyle.jpg" alt="Hiệu quả làm cong mi và sạch sâu da mặt AURA LIFT" />
+          </div>
+          <div>
+            <span class="badge" id="devTag">Bấm Mi Nhiệt Thông Minh</span>
+            <h3 id="devTitle" style="font-size:34px; margin-bottom:10px;">AuraCurl Pro — Mi Cong Vút Không Gãy Rụng</h3>
+            <p id="devSub" style="color:var(--ink-muted); font-size:15px;">Thiết kế đường cong công thái học ôm sát dáng mắt phụ nữ Á Đông, làm cong từng sợi mi chỉ sau 1 lần chuốt nhẹ.</p>
+            <ul class="feature-list" id="devFeatures">
+              <li><strong>3 Mức Nhiệt Tự Động (65°C · 75°C · 85°C)</strong>Phù hợp từ hàng mi mỏng yếu đến mi dày khó vào nếp.</li>
+              <li><strong>Đệm Silicon Cảm Biến Đổi Màu</strong>Tự chuyển từ hồng sang trắng khi đạt nhiệt chuẩn, chống bỏng mí 100%.</li>
+              <li><strong>Giữ Cong Suốt 24 Giờ</strong>Kết hợp tốt với mọi loại Mascara, không làm gãy gập chân mi như kẹp cơ.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="so-sanh">
+      <div class="container">
+        <div class="section-head">
+          <h2>Vì Sao 15.000+ Khách Hàng Chuyển Sang AURA LIFT?</h2>
+          <p>So sánh trực quan hiệu quả giữa công nghệ Beauty Tech và phương pháp truyền thống.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí đánh giá</th>
+                <th class="highlight">Thiết bị AURA LIFT</th>
+                <th>Phương pháp truyền thống</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Độ cong & an toàn mi</strong></td>
+                <td class="good">✓ Cong tự nhiên 24H, không kẹp mí, không gãy rụng</td>
+                <td class="bad">✗ Kẹp cơ dễ gập vuông góc, rụng mi, xẹp sau 2 giờ</td>
+              </tr>
+              <tr>
+                <td><strong>Làm sạch sâu lỗ chân lông</strong></td>
+                <td class="good">✓ Sóng âm T-Sonic loại bỏ 99.5% bã nhờn & cặn makeup</td>
+                <td class="bad">✗ Rửa tay chỉ sạch bề mặt, dễ gây mụn ẩn đầu đen</td>
+              </tr>
+              <tr>
+                <td><strong>Chất liệu tiếp xúc da</strong></td>
+                <td class="good">✓ Silicon y tế kháng khuẩn siêu mềm, không gây rát</td>
+                <td class="bad">✗ Bông rửa mặt ẩm mốc hoặc lực tay chà xát gây chảy xệ</td>
+              </tr>
+              <tr>
+                <td><strong>Độ bền & Bảo hành</strong></td>
+                <td class="good">✓ Bảo hành 1 đổi 1 trong 12 tháng, pin dùng 45 ngày</td>
+                <td class="bad">✗ Không bảo hành, nhanh hư hỏng và tốn chi phí thay mới</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section id="bao-hanh" class="section-blush">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cam Kết An Tâm Tuyệt Đối Từ Hãng</h2>
+          <p>Xóa bỏ hoàn toàn nỗi lo khi đặt mua thiết bị làm đẹp online.</p>
+        </div>
+        <div class="guarantee-grid">
+          <div class="g-card">
+            <div class="g-icon">12M</div>
+            <h4>Bảo Hành 1 Đổi 1</h4>
+            <p>Lỗi từ nhà sản xuất đổi mới hoàn toàn trong 12 tháng bằng mã bảo hành điện tử.</p>
+          </div>
+          <div class="g-card">
+            <div class="g-icon">CE</div>
+            <h4>Chứng Nhận An Toàn</h4>
+            <p>Đạt chuẩn an toàn điện tử Châu Âu CE & RoHS, an tâm tuyệt đối khi sử dụng vùng mắt.</p>
+          </div>
+          <div class="g-card">
+            <div class="g-icon">0đ</div>
+            <h4>Kiểm & Test Máy Tại Chỗ</h4>
+            <p>Được mở hộp bật thử nguồn và kiểm tra tem chính hãng trước khi thanh toán.</p>
+          </div>
+          <div class="g-card">
+            <div class="g-icon">24H</div>
+            <h4>Giao Nhanh Toàn Quốc</h4>
+            <p>Miễn phí vận chuyển cho mọi đơn hàng đặt ngay trên trang hôm nay.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="dat-hang">
+      <div class="container">
+        <div class="section-head">
+          <h2>Chọn Gói Thiết Bị Ưu Đãi Hôm Nay</h2>
+          <p>Ưu đãi giảm sâu trực tiếp chỉ áp dụng cho 50 đơn hàng đầu tiên trong ngày.</p>
+        </div>
+        <div class="order-grid">
+          <div id="packList">
+            <div class="pack-card" data-pack="Máy Bấm Mi Nhiệt AuraCurl Pro — 420.000đ">
+              <div>
+                <h4>Máy Bấm Mi Nhiệt Ion AuraCurl Pro</h4>
+                <p style="font-size:13px; color:var(--ink-muted);">Tặng cáp sạc Type-C + Chổi vệ sinh + Freeship</p>
+              </div>
+              <div class="pack-price"><strong>420.000đ</strong><span>590.000đ</span></div>
+            </div>
+
+            <div class="pack-card" data-pack="Máy Rửa Mặt Sóng Âm AuraClean — 540.000đ">
+              <div>
+                <h4>Máy Rửa Mặt Sóng Âm IPX7 AuraClean</h4>
+                <p style="font-size:13px; color:var(--ink-muted);">Tặng Sữa Rửa Mặt Tạo Bọt Dịu Nhẹ 50ml + Freeship</p>
+              </div>
+              <div class="pack-price"><strong>540.000đ</strong><span>790.000đ</span></div>
+            </div>
+
+            <div class="pack-card active" data-pack="COMBO VIP: Bấm Mi Nhiệt + Rửa Mặt Sóng Âm — 890.000đ">
+              <span class="pack-tag">Tiết kiệm 490.000đ · Best Seller</span>
+              <div>
+                <h4>Combo Đôi AuraCurl + AuraClean (Full Box)</h4>
+                <p style="font-size:13px; color:var(--ink-muted);">Tặng Túi Du Lịch Chống Sốc + Sữa Rửa Mặt Mini + Bảo hành 12 tháng</p>
+              </div>
+              <div class="pack-price"><strong>890.000đ</strong><span>1.380.000đ</span></div>
+            </div>
+          </div>
+
+          <form class="order-box" id="deviceForm">
+            <div class="form-group">
+              <label>Sản phẩm đã chọn</label>
+              <input type="text" id="packInput" readonly value="COMBO VIP: Bấm Mi Nhiệt + Rửa Mặt Sóng Âm — 890.000đ" />
+            </div>
+            <div class="form-group">
+              <label for="dName">Họ và tên *</label>
+              <input type="text" id="dName" required placeholder="Nhập họ tên..." />
+            </div>
+            <div class="form-group">
+              <label for="dPhone">Số điện thoại *</label>
+              <input type="tel" id="dPhone" required placeholder="09xx xxx xxx" />
+            </div>
+            <div class="form-group">
+              <label for="dAddr">Địa chỉ nhận hàng *</label>
+              <input type="text" id="dAddr" required placeholder="Số nhà, đường, quận/huyện, tỉnh/thành..." />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:15px;">ĐẶT HÀNG NGAY — FREESHIP</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta">
+    <div>
+      <strong style="color:var(--rosegold-dark); display:block;">890.000đ</strong>
+      <span style="font-size:11.5px; color:var(--ink-muted);">Combo 2 Thiết Bị (-35%)</span>
+    </div>
+    <a href="#dat-hang" class="btn btn-primary" style="padding:11px 22px;">Đặt Ngay</a>
+  </div>
+
+  <div class="modal" id="deviceModal">
+    <div class="modal-card">
+      <h3>Đặt Hàng Thành Công!</h3>
+      <p id="deviceModalMsg"></p>
+      <button class="btn btn-primary" id="closeDeviceModal">Đóng lại</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><strong>AURA LIFT BEAUTY TECH</strong> — Case Study Landing Page Thiết Bị Làm Đẹp Cao Cấp</p>
+      <p style="margin-top:6px;">Demo trưng bày trong Portfolio thiết kế Landing Page ngành Làm đẹp · <a href="../index.html" style="color:#E8B4A7; text-decoration:underline;">Quay lại Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const devData = {
+      curl: {
+        img: '../assets/images/device-lifestyle.jpg',
+        tag: 'Bấm Mi Nhiệt Thông Minh',
+        title: 'AuraCurl Pro — Mi Cong Vút Không Gãy Rụng',
+        sub: 'Thiết kế đường cong công thái học ôm sát dáng mắt phụ nữ Á Đông, làm cong từng sợi mi chỉ sau 1 lần chuốt nhẹ.',
+        features: [
+          ['3 Mức Nhiệt Tự Động (65°C · 75°C · 85°C)', 'Phù hợp từ hàng mi mỏng yếu đến mi dày khó vào nếp.'],
+          ['Đệm Silicon Cảm Biến Đổi Màu', 'Tự chuyển từ hồng sang trắng khi đạt nhiệt chuẩn, chống bỏng mí 100%.'],
+          ['Giữ Cong Suốt 24 Giờ', 'Kết hợp tốt với mọi loại Mascara, không làm gãy gập chân mi như kẹp cơ.']
+        ]
+      },
+      clean: {
+        img: '../assets/images/device-hero.jpg',
+        tag: 'Rửa Mặt Sóng Âm T-Sonic',
+        title: 'AuraClean Sonic — Sạch Sâu 99.5% & Nâng Cơ',
+        sub: '8.500 nhịp rung sóng âm mỗi phút đi qua đầu gai silicon y tế siêu mảnh 0.6mm giúp lấy sạch bụi mịn mà vẫn dịu êm.',
+        features: [
+          ['5 Cấp Độ Rung Tùy Chỉnh', 'Tích hợp mặt sau vân sóng giúp massage đẩy tinh chất và giảm bọng mặt buổi sáng.'],
+          ['Chống Nước Toàn Thân Chuẩn IPX7', 'Rửa trực tiếp dưới vòi nước, dễ vệ sinh và ngăn ngừa vi khuẩn tích tụ.'],
+          ['Pin Bền Bỉ 45 Ngày / Lần Sạc', 'Cổng sạc Type-C ẩn chống nước, nhỏ gọn tiện mang theo mọi chuyến du lịch.']
+        ]
+      }
+    };
+
+    document.querySelectorAll('.d-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.d-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const d = devData[tab.dataset.dev];
+        document.getElementById('devImg').src = d.img;
+        document.getElementById('devTag').textContent = d.tag;
+        document.getElementById('devTitle').textContent = d.title;
+        document.getElementById('devSub').textContent = d.sub;
+        document.getElementById('devFeatures').innerHTML = d.features
+          .map(f => `<li><strong>${f[0]}</strong>${f[1]}</li>`).join('');
+      });
+    });
+
+    const packInput = document.getElementById('packInput');
+    document.querySelectorAll('.pack-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        packInput.value = card.dataset.pack;
+      });
+    });
+
+    const modal = document.getElementById('deviceModal');
+    document.getElementById('deviceForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('dName').value.trim();
+      document.getElementById('deviceModalMsg').textContent =
+        `Cảm ơn ${name}! Đơn hàng "${packInput.value}" đã được ghi nhận (Bản demo Portfolio CRO).`;
+      modal.classList.add('open');
+      e.target.reset();
+    });
+    document.getElementById('closeDeviceModal').addEventListener('click', () => modal.classList.remove('open'));
+  </script>
+</body>
+</html>
